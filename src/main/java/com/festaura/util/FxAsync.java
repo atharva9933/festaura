@@ -45,7 +45,9 @@ public final class FxAsync {
     /** Readable message for an error thrown by a worker (unwraps ExceptionInInitializerError etc.). */
     public static String message(Throwable ex) {
         Throwable t = ex;
-        while (t.getCause() != null && (t instanceof ExceptionInInitializerError || t.getMessage() == null)) {
+        // unwrap wrappers that add nothing: no message, or a message that is just the cause's toString()
+        while (t.getCause() != null && (t instanceof ExceptionInInitializerError || t.getMessage() == null
+                || t.getMessage().equals(t.getCause().toString()))) {
             t = t.getCause();
         }
         return t.getMessage() == null ? t.getClass().getSimpleName() : t.getMessage();

@@ -12,6 +12,7 @@ public class DBConnection {
     private static final Properties props = new Properties();
 
     static {
+        DriverManager.setLoginTimeout(10); // a stopped MySQL fails in 10 s instead of hanging a worker
         try (InputStream in = DBConnection.class.getClassLoader().getResourceAsStream("db.properties")) {
             if (in == null) {
                 throw new RuntimeException(

@@ -191,7 +191,7 @@ public class RegistrationDAO {
         if (at != null) r.setRegisteredAt(at.toLocalDateTime());
         r.setEventName(rs.getString("event_name"));
         String eventStatus = rs.getString("event_status");
-        if (eventStatus != null) r.setEventStatus(EventStatus.valueOf(eventStatus));
+        r.setEventStatus(eventStatus == null ? EventStatus.DRAFT : EventStatus.valueOf(eventStatus));
         r.setCategoryName(rs.getString("category_name"));
         r.setVenueName(rs.getString("venue_name"));
         Date slotDate = rs.getDate("slot_date");

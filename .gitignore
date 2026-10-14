@@ -14,3 +14,6 @@ src/main/resources/db.properties
 
 # SMTP settings + any real mail credentials stay local
 src/main/resources/email.properties
+
+# Personal face photos for the accuracy test: never commit
+src/test/resources/faces/

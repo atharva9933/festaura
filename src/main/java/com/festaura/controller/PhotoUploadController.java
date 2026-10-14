@@ -57,7 +57,7 @@ public class PhotoUploadController {
         if (file == null) return;
         chosen = file;
         fileLabel.setText(file.getName());
-        previewImage.setImage(new Image(file.toURI().toString(), 220, 260, true, true));
+        previewImage.setImage(new Image(file.toURI().toString(), 220, 260, true, true, true));
         saveButton.setDisable(false);
         messageLabel.setText("");
     }

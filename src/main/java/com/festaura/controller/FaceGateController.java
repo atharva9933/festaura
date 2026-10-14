@@ -58,6 +58,10 @@ public class FaceGateController {
 
     private volatile boolean running;
     private volatile Webcam webcam;
+    /** Selected event, mirrored from the combo box so the matcher thread never touches a UI control. */
+    private volatile Event selectedEvent;
+    /** The open camera, if any, so App.stop() can release it when the window is closed. */
+    private static volatile Webcam activeCamera;
     private volatile BufferedImage latestFrame;
     private volatile List<FaceMatcher.Enrolled> gallery = List.of();
     private final AtomicBoolean framePending = new AtomicBoolean();
@@ -88,6 +92,7 @@ public class FaceGateController {
     }
 
     private void onEventChosen(Event ev) {
+        selectedEvent = ev;
         cameraButton.setDisable(ev == null);
         gallery = List.of();
         if (ev == null) return;
@@ -121,6 +126,7 @@ public class FaceGateController {
             return cam;
         }, cam -> {
             webcam = cam;
+            activeCamera = cam;
             running = true;
             cameraButton.setDisable(false);
             cameraButton.setText("Stop camera");
@@ -163,7 +169,7 @@ public class FaceGateController {
                 try {
                     Thread.sleep(RECOGNISE_EVERY_MS);
                     BufferedImage frame = latestFrame;
-                    Event ev = eventCombo.getValue();
+                    Event ev = selectedEvent;
                     if (frame != null && ev != null && recognising.compareAndSet(false, true)) {
                         try {
                             recogniseOnce(frame, ev);
@@ -224,6 +230,7 @@ public class FaceGateController {
         running = false;
         Webcam cam = webcam;
         webcam = null;
+        activeCamera = null;
         latestFrame = null;
         if (cam != null) {
             FxAsync.run(() -> {
@@ -232,6 +239,13 @@ public class FaceGateController {
             }, v -> { }, null);
         }
         cameraView.setImage(null);
+    }
+
+    /** Closes the webcam if the app is shutting down while the gate screen is open. */
+    public static void shutdownCamera() {
+        Webcam cam = activeCamera;
+        activeCamera = null;
+        if (cam != null) cam.close();
     }
 
     @FXML

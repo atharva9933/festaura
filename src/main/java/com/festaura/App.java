@@ -1,5 +1,6 @@
 package com.festaura;
 
+import com.festaura.controller.FaceGateController;
 import com.festaura.util.FxAsync;
 import com.festaura.util.SceneManager;
 import com.festaura.vision.OpenCvFaceAnalyzer;
@@ -7,6 +8,11 @@ import javafx.application.Application;
 import javafx.stage.Stage;
 
 public class App extends Application {
+
+    @Override
+    public void stop() {
+        FaceGateController.shutdownCamera();
+    }
 
     @Override
     public void start(Stage primaryStage) {
