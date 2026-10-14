@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="14" styleClass="page-root" prefWidth="860" prefHeight="620"
+      xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.festaura.controller.GateScanController">
+    <padding>
+        <Insets top="30" right="40" bottom="30" left="40"/>
+    </padding>
+
+    <HBox styleClass="top-bar" spacing="12">
+        <Label styleClass="page-title" text="Entry Gate"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button styleClass="secondary-button" text="Back" onAction="#handleBack"/>
+    </HBox>
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="Event"/>
+        <ComboBox fx:id="eventCombo" prefWidth="260"/>
+        <Label text="Scan pass"/>
+        <TextField fx:id="scanField" promptText="Scan the QR (a scanner types here) and press Enter"
+                   HBox.hgrow="ALWAYS" onAction="#handleScan"/>
+    </HBox>
+
+    <Label fx:id="resultLabel" styleClass="gate-denied" wrapText="true" text="" maxWidth="Infinity"/>
+
+    <Label styleClass="section-title" text="Recent scans"/>
+    <TableView fx:id="logTable" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="timeColumn" text="Time" prefWidth="100"/>
+            <TableColumn fx:id="nameColumn" text="Participant" prefWidth="240"/>
+            <TableColumn fx:id="resultColumn" text="Result" prefWidth="110"/>
+            <TableColumn fx:id="reasonColumn" text="Reason" prefWidth="330"/>
+        </columns>
+    </TableView>
+</VBox>

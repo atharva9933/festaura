@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="14" alignment="TOP_CENTER" styleClass="page-root" prefWidth="520"
+      xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.festaura.controller.QrPassController">
+    <padding>
+        <Insets top="30" right="50" bottom="30" left="50"/>
+    </padding>
+
+    <Label styleClass="page-title" text="My QR Entry Pass"/>
+    <Label fx:id="nameLabel" styleClass="section-title"/>
+    <Label styleClass="muted" text="Show this code to the volunteer at the gate."/>
+
+    <ImageView fx:id="qrImage" fitWidth="280" fitHeight="280" preserveRatio="true"/>
+
+    <Label styleClass="section-title" text="Registered events"/>
+    <ListView fx:id="eventList" prefHeight="120"/>
+
+    <Label fx:id="messageLabel" styleClass="error-label" wrapText="true"/>
+
+    <HBox spacing="12" alignment="CENTER">
+        <Button fx:id="emailButton" styleClass="primary-button" text="Email me my pass" onAction="#handleEmail"/>
+        <Button styleClass="secondary-button" text="Back" onAction="#handleBack"/>
+    </HBox>
+</VBox>

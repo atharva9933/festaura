@@ -136,3 +136,21 @@
 .combo-box, .date-picker, .text-area {
     -fx-background-radius: 6;
 }
+
+.gate-ok {
+    -fx-background-color: #DCFCE7;
+    -fx-text-fill: #166534;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-padding: 14;
+    -fx-background-radius: 8;
+}
+
+.gate-denied {
+    -fx-background-color: #FEE2E2;
+    -fx-text-fill: #991B1B;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-padding: 14;
+    -fx-background-radius: 8;
+}

@@ -184,6 +184,7 @@ CREATE TABLE entry_logs (
     entry_time     TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     volunteer_id   INT NULL,
     result         ENUM('GRANTED','DENIED') NOT NULL,
+    reason         VARCHAR(120) NULL,
     FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE CASCADE,
     FOREIGN KEY (event_id) REFERENCES events(event_id) ON DELETE CASCADE,
     FOREIGN KEY (volunteer_id) REFERENCES users(user_id)
@@ -326,7 +327,8 @@ CREATE TABLE email_logs (
     subject          VARCHAR(255),
     trigger_type     VARCHAR(50),
     sent_at          TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    status           ENUM('SENT','FAILED') DEFAULT 'SENT'
+    status           ENUM('SENT','FAILED') DEFAULT 'SENT',
+    error_message    VARCHAR(255) NULL
 );
 
 -- ---------- Finance ----------

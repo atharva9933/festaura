@@ -53,6 +53,11 @@ public class ParticipantDashboardController {
     }
 
     @FXML
+    private void handleQrPass() {
+        SceneManager.switchScene("/fxml/qr_pass.fxml", "FestAura — My QR Pass");
+    }
+
+    @FXML
     private void handleLogout() {
         Navigation.logout();
     }

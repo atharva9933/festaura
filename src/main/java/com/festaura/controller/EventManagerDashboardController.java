@@ -3,6 +3,7 @@ package com.festaura.controller;
 import com.festaura.model.Event;
 import com.festaura.model.EventStatus;
 import com.festaura.model.Registration;
+import com.festaura.service.EmailService;
 import com.festaura.service.EventService;
 import com.festaura.service.RegistrationService;
 import com.festaura.util.FxAsync;
@@ -40,6 +41,7 @@ public class EventManagerDashboardController {
 
     private final EventService eventService = new EventService();
     private final RegistrationService registrationService = new RegistrationService();
+    private final EmailService emailService = new EmailService();
 
     @FXML
     private void initialize() {
@@ -110,6 +112,10 @@ public class EventManagerDashboardController {
             messageLabel.getStyleClass().setAll("success-label");
             messageLabel.setText(ev.getName() + " is now: " + status.getLabel());
             reload(ev.getEventId());
+            // Feature 2: every status change emails the registered participants (off the UI thread)
+            FxAsync.run(() -> emailService.notifyStatusChange(ev, status), delivered -> {
+                if (delivered > 0) messageLabel.setText(messageLabel.getText() + " — " + delivered + " email(s) sent.");
+            }, null);
         }, ex -> {
             messageLabel.setText(FxAsync.message(ex));
             reload(ev.getEventId());

@@ -1,0 +1,13 @@
+# Copy to email.properties (same folder, git-ignored) and fill in.
+# Leave smtp.host blank to run in log-only mode: nothing is sent and every
+# attempt is recorded in email_logs as FAILED ("SMTP not configured").
+#
+# Gmail: smtp.host=smtp.gmail.com, smtp.port=587, user = your address,
+# password = a Google "App password" (not your normal password).
+
+smtp.host=
+smtp.port=587
+smtp.starttls=true
+smtp.user=
+smtp.password=
+mail.from=FestAura <no-reply@example.com>

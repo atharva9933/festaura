@@ -9,6 +9,7 @@ import com.festaura.service.DashboardService;
 import com.festaura.service.EventService;
 import com.festaura.util.FxAsync;
 import com.festaura.util.Navigation;
+import com.festaura.util.SceneManager;
 import com.festaura.util.Session;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
@@ -28,6 +29,7 @@ public class RoleDashboardController {
     @FXML private Label welcomeLabel;
     @FXML private Label subtitleLabel;
     @FXML private Label messageLabel;
+    @FXML private javafx.scene.control.Button gateButton;
     @FXML private Label stat1Label;
     @FXML private Label stat1Caption;
     @FXML private Label stat2Label;
@@ -64,6 +66,9 @@ public class RoleDashboardController {
         categoryRegsColumn.setCellValueFactory(c -> new SimpleStringProperty(String.valueOf(c.getValue().registrations())));
 
         boolean sponsor = role == Role.SPONSOR;
+        boolean volunteer = role == Role.VOLUNTEER;
+        gateButton.setVisible(volunteer);
+        gateButton.setManaged(volunteer);
         eventTable.setVisible(!sponsor);
         eventTable.setManaged(!sponsor);
         categoryTable.setVisible(sponsor);
@@ -86,6 +91,11 @@ public class RoleDashboardController {
             stat1Label.setText(String.valueOf(sponsor ? data.summary().participants() : data.events().size()));
             stat2Label.setText(String.valueOf(data.summary().registrations()));
         }, ex -> messageLabel.setText("Could not load dashboard: " + FxAsync.message(ex)));
+    }
+
+    @FXML
+    private void handleGate() {
+        SceneManager.switchScene("/fxml/gate_scan.fxml", "FestAura — Entry Gate");
     }
 
     @FXML

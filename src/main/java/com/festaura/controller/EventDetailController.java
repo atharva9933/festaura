@@ -4,6 +4,7 @@ import com.festaura.model.Event;
 import com.festaura.model.EventStatus;
 import com.festaura.model.Role;
 import com.festaura.model.User;
+import com.festaura.service.EmailService;
 import com.festaura.service.EventService;
 import com.festaura.service.RegistrationService;
 import com.festaura.util.FxAsync;
@@ -31,6 +32,7 @@ public class EventDetailController {
 
     private final EventService eventService = new EventService();
     private final RegistrationService registrationService = new RegistrationService();
+    private final EmailService emailService = new EmailService();
 
     private int eventId;
     private Event event;
@@ -97,6 +99,8 @@ public class EventDetailController {
             messageLabel.getStyleClass().setAll("success-label");
             messageLabel.setText("You are registered for " + event.getName() + ".");
             refresh();
+            Event registeredFor = event;
+            FxAsync.run(() -> emailService.sendRegistrationConfirmation(user, registeredFor), sent -> { }, null);
         }, ex -> {
             showError(FxAsync.message(ex));
             refresh();

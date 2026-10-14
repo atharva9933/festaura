@@ -21,6 +21,7 @@
             <Label fx:id="subtitleLabel" styleClass="muted"/>
         </VBox>
         <Region HBox.hgrow="ALWAYS"/>
+        <Button fx:id="gateButton" styleClass="primary-button" text="Open Entry Gate" onAction="#handleGate"/>
         <Button styleClass="secondary-button" text="Log out" onAction="#handleLogout"/>
     </HBox>
 

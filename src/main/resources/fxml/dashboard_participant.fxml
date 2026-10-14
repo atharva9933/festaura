@@ -27,6 +27,7 @@
             <Label styleClass="stat-caption" text="Events Registered"/>
         </VBox>
         <Button styleClass="primary-button" text="Browse Events" onAction="#handleBrowse"/>
+        <Button styleClass="primary-button" text="My QR Pass" onAction="#handleQrPass"/>
     </HBox>
 
     <Label styleClass="section-title" text="My Registrations"/>
