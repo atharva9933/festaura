@@ -1,0 +1,7 @@
+# Copy this file to db.properties (same folder) and fill in your own local
+# MySQL credentials. db.properties is git-ignored on purpose — each teammate
+# keeps their own copy so passwords never end up in the repo.
+
+db.url=jdbc:mysql://localhost:3306/festaura_db?useSSL=false&serverTimezone=UTC
+db.user=root
+db.password=your_mysql_password_here

@@ -1,0 +1,1231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FestAura — Build Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#12141c;
+  --surface:#191c27;
+  --surface-2:#20242f;
+  --line:#2b3040;
+  --text:#e9e7de;
+  --text-dim:#9298ab;
+  --gold:#e8a33d;
+  --violet:#8b7fd6;
+  --teal:#6fc6b9;
+  --danger:#e2725b;
+  --code-bg:#0e1017;
+  --radius:10px;
+  --display: 'Space Grotesk', sans-serif;
+  --body: 'IBM Plex Sans', sans-serif;
+  --mono: 'IBM Plex Mono', monospace;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--body);
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ---------- string-light progress strip ---------- */
+.lights{
+  position:sticky; top:0; z-index:50;
+  height:6px; width:100%;
+  background:linear-gradient(90deg, var(--line) 0%, var(--line) 100%);
+  overflow:hidden;
+}
+.lights::before{
+  content:"";
+  position:absolute; inset:0;
+  background:repeating-linear-gradient(90deg, var(--gold) 0 10px, transparent 10px 22px);
+  opacity:.35;
+}
+.lights-fill{
+  position:absolute; top:0; left:0; bottom:0; width:0%;
+  background:linear-gradient(90deg, var(--violet), var(--gold));
+  box-shadow:0 0 12px 1px var(--gold);
+  transition:width .15s ease-out;
+}
+
+/* ---------- layout ---------- */
+.shell{ display:flex; min-height:100vh; }
+.sidebar{
+  width:280px; flex:0 0 280px;
+  border-right:1px solid var(--line);
+  background:var(--surface);
+  position:sticky; top:6px; align-self:flex-start;
+  height:calc(100vh - 6px);
+  overflow-y:auto;
+  padding:28px 20px 40px;
+}
+.sidebar::-webkit-scrollbar{width:8px;}
+.sidebar::-webkit-scrollbar-thumb{background:var(--line); border-radius:8px;}
+
+.brand{
+  font-family:var(--display); font-weight:700; font-size:22px;
+  letter-spacing:.2px; margin-bottom:2px; color:var(--text);
+}
+.brand span{color:var(--gold);}
+.brand-sub{
+  font-family:var(--mono); font-size:11px; color:var(--text-dim);
+  text-transform:uppercase; letter-spacing:1.5px; margin-bottom:28px;
+}
+
+.navgroup-label{
+  font-family:var(--mono); font-size:11px; color:var(--text-dim);
+  text-transform:uppercase; letter-spacing:1.2px; margin:22px 0 8px;
+}
+.navgroup-label:first-of-type{margin-top:0;}
+.navlink{
+  display:flex; align-items:baseline; gap:10px;
+  padding:7px 10px; border-radius:8px;
+  color:var(--text-dim); text-decoration:none; font-size:14px;
+  border-left:2px solid transparent;
+  transition:background .15s, color .15s, border-color .15s;
+}
+.navlink .n{ font-family:var(--mono); font-size:11px; color:var(--violet); flex:0 0 auto; }
+.navlink:hover{ background:var(--surface-2); color:var(--text); }
+.navlink.active{ background:var(--surface-2); color:var(--text); border-left-color:var(--gold); }
+
+main{ flex:1; min-width:0; padding:0; }
+.wrap{ max-width:820px; margin:0 auto; padding:64px 40px 120px; }
+
+/* ---------- hero ---------- */
+.hero{
+  padding:80px 40px 56px; border-bottom:1px solid var(--line);
+  background:
+    radial-gradient(600px 260px at 12% -10%, rgba(139,127,214,.18), transparent 60%),
+    radial-gradient(500px 220px at 90% 0%, rgba(232,163,61,.14), transparent 60%);
+}
+.hero-inner{max-width:820px; margin:0 auto;}
+.eyebrow{
+  font-family:var(--mono); font-size:12px; letter-spacing:1.5px; color:var(--gold);
+  text-transform:uppercase; margin-bottom:16px; display:flex; align-items:center; gap:10px;
+}
+.eyebrow::before{content:"";width:18px;height:1px;background:var(--gold);display:inline-block;}
+.hero h1{
+  font-family:var(--display); font-weight:700; font-size:44px; line-height:1.12;
+  margin:0 0 18px; letter-spacing:-.5px;
+}
+.hero h1 em{ font-style:normal; color:var(--violet); }
+.hero p{ font-size:16.5px; color:var(--text-dim); max-width:640px; margin:0 0 28px; }
+.stackrow{ display:flex; flex-wrap:wrap; gap:8px; }
+.chip{
+  font-family:var(--mono); font-size:12px; padding:6px 12px; border-radius:999px;
+  border:1px solid var(--line); color:var(--text-dim); background:var(--surface);
+}
+
+/* ---------- content ---------- */
+h2.section-title{
+  font-family:var(--display); font-size:13px; letter-spacing:2px; text-transform:uppercase;
+  color:var(--text-dim); margin:0 0 6px; font-weight:600;
+}
+h3.module-title{
+  font-family:var(--display); font-size:28px; font-weight:700; letter-spacing:-.3px;
+  margin:2px 0 10px; color:var(--text); scroll-margin-top:24px;
+}
+.module-desc{ color:var(--text-dim); font-size:15px; margin-bottom:28px; max-width:680px; }
+.module{ padding:64px 0; border-bottom:1px solid var(--line); }
+.module:first-of-type{ padding-top:8px; }
+.module:last-of-type{ border-bottom:none; }
+
+.step{
+  display:flex; gap:18px; margin-bottom:30px; scroll-margin-top:24px;
+}
+.step-num{
+  flex:0 0 34px; height:34px; border-radius:50%;
+  background:var(--surface-2); border:1px solid var(--line);
+  display:flex; align-items:center; justify-content:center;
+  font-family:var(--mono); font-size:13px; color:var(--gold); font-weight:600;
+  margin-top:2px;
+}
+.step-body{ flex:1; min-width:0; }
+.step h4{ margin:2px 0 6px; font-size:16.5px; font-weight:600; font-family:var(--body); color:var(--text); }
+.step p{ margin:0 0 12px; color:var(--text-dim); font-size:14.5px; }
+.step p code, li code, td code{
+  font-family:var(--mono); background:var(--surface-2); color:var(--teal);
+  padding:1px 6px; border-radius:5px; font-size:13px; border:1px solid var(--line);
+}
+
+.codeblock{
+  background:var(--code-bg); border:1px solid var(--line); border-radius:var(--radius);
+  overflow:hidden; margin:10px 0 4px;
+}
+.codeblock .cb-head{
+  display:flex; align-items:center; justify-content:space-between;
+  padding:9px 14px; border-bottom:1px solid var(--line);
+  font-family:var(--mono); font-size:11.5px; color:var(--text-dim);
+  letter-spacing:.5px; background:rgba(255,255,255,.02);
+}
+.copy-btn{
+  font-family:var(--mono); font-size:11px; color:var(--text-dim);
+  background:var(--surface-2); border:1px solid var(--line); border-radius:6px;
+  padding:4px 9px; cursor:pointer; transition:.15s;
+}
+.copy-btn:hover{ color:var(--text); border-color:var(--gold); }
+.copy-btn.copied{ color:var(--teal); border-color:var(--teal); }
+pre{
+  margin:0; padding:16px; overflow-x:auto; font-family:var(--mono); font-size:12.8px;
+  line-height:1.6; color:#dfe3ee;
+}
+pre::-webkit-scrollbar{height:8px;}
+pre::-webkit-scrollbar-thumb{background:var(--line); border-radius:8px;}
+.tok-kw{color:var(--violet);} .tok-str{color:var(--teal);} .tok-com{color:#6b7285; font-style:italic;}
+.tok-cls{color:var(--gold);} .tok-ann{color:#8a94ab;}
+
+.callout{
+  border:1px solid var(--line); border-left:3px solid var(--gold);
+  background:var(--surface); border-radius:0 8px 8px 0; padding:14px 16px;
+  margin:18px 0; font-size:13.5px; color:var(--text-dim);
+}
+.callout b{ color:var(--text); font-weight:600; }
+.callout.warn{ border-left-color:var(--danger); }
+
+table{ width:100%; border-collapse:collapse; margin:14px 0 22px; font-size:13.5px; }
+th,td{ text-align:left; padding:9px 12px; border-bottom:1px solid var(--line); }
+th{ font-family:var(--mono); font-size:11px; text-transform:uppercase; letter-spacing:.8px; color:var(--text-dim); font-weight:500;}
+td{ color:var(--text); }
+
+ul.plain{ padding-left:20px; margin:10px 0; color:var(--text-dim); font-size:14.5px;}
+ul.plain li{margin-bottom:6px;}
+ul.plain li b{color:var(--text); font-weight:600;}
+
+.milestone{
+  display:flex; align-items:center; gap:12px; margin:36px 0 0;
+  font-family:var(--mono); font-size:12px; color:var(--teal);
+}
+.milestone::before, .milestone::after{ content:""; flex:1; height:1px; background:var(--line); }
+
+.finalcta{
+  text-align:center; padding:80px 40px; border-top:1px solid var(--line);
+  background:radial-gradient(500px 220px at 50% 0%, rgba(139,127,214,.12), transparent 60%);
+}
+.finalcta h3{ font-family:var(--display); font-size:26px; margin:0 0 10px; }
+.finalcta p{ color:var(--text-dim); max-width:520px; margin:0 auto 22px; font-size:14.5px; }
+.finalcta .stackrow{justify-content:center;}
+
+@media (max-width:900px){
+  .sidebar{ display:none; }
+  .wrap{ padding:48px 22px 100px; }
+  .hero{ padding:56px 22px 40px; }
+  .hero h1{ font-size:32px; }
+}
+</style>
+</head>
+<body>
+
+<div class="lights"><div class="lights-fill" id="progressFill"></div></div>
+
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand">Fest<span>Aura</span></div>
+    <div class="brand-sub">Build Guide &amp; Starter Code</div>
+
+    <div class="navgroup-label">Orientation</div>
+    <a class="navlink" data-target="intro"><span class="n">00</span>Overview</a>
+    <a class="navlink" data-target="setup"><span class="n">01</span>Environment Setup</a>
+
+    <div class="navgroup-label">Foundation</div>
+    <a class="navlink" data-target="scaffold"><span class="n">02</span>Project Scaffolding</a>
+    <a class="navlink" data-target="database"><span class="n">03</span>Database Schema</a>
+    <a class="navlink" data-target="models"><span class="n">04</span>Models &amp; DAO Layer</a>
+    <a class="navlink" data-target="auth"><span class="n">05</span>Auth &amp; Roles</a>
+
+    <div class="navgroup-label">Core Platform</div>
+    <a class="navlink" data-target="gui"><span class="n">06</span>JavaFX GUI Shell</a>
+    <a class="navlink" data-target="events"><span class="n">07</span>Event Lifecycle</a>
+    <a class="navlink" data-target="qr"><span class="n">08</span>QR Entry Pass</a>
+
+    <div class="navgroup-label">Vision · Mind · Pulse</div>
+    <a class="navlink" data-target="vision"><span class="n">09</span>Face Recognition</a>
+    <a class="navlink" data-target="mind"><span class="n">10</span>Recommendation Engine</a>
+    <a class="navlink" data-target="pulse"><span class="n">11</span>Analytics Dashboard</a>
+
+    <div class="navgroup-label">Automation</div>
+    <a class="navlink" data-target="certificates"><span class="n">12</span>Certificates</a>
+    <a class="navlink" data-target="email"><span class="n">13</span>Email Automation</a>
+
+    <div class="navgroup-label">Ship It</div>
+    <a class="navlink" data-target="testing"><span class="n">14</span>Testing &amp; Packaging</a>
+    <a class="navlink" data-target="next"><span class="n">15</span>What's Next</a>
+  </aside>
+
+  <main>
+    <section class="hero" id="intro">
+      <div class="hero-inner">
+        <div class="eyebrow">Capstone Build Guide</div>
+        <h1>Build FestAura from an<br><em>empty folder</em> to a running fest.</h1>
+        <p>A module-by-module path through the real architecture — database first, then services, then the three intelligence layers. Every step ships working starter code you extend, not pseudocode you translate.</p>
+        <div class="stackrow">
+          <span class="chip">Java 17</span>
+          <span class="chip">JavaFX 17</span>
+          <span class="chip">MySQL 8</span>
+          <span class="chip">Weka 3.9</span>
+          <span class="chip">OpenCV 4.x</span>
+          <span class="chip">JFreeChart</span>
+          <span class="chip">ZXing</span>
+          <span class="chip">iText7</span>
+          <span class="chip">Maven</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+
+      <!-- 01 SETUP -->
+      <div class="module" id="setup">
+        <h2 class="section-title">01 · Orientation</h2>
+        <h3 class="module-title">Environment Setup</h3>
+        <p class="module-desc">Get every tool installed and verified before writing a single class. Skipping this is the #1 cause of "it works on my machine" during viva demos.</p>
+
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <h4>Install the JDK and confirm the version</h4>
+            <p>FestAura targets <code>Java 17</code> (LTS). JavaFX no longer ships inside the JDK, so it's added as a Maven dependency later — no separate SDK download needed.</p>
+            <div class="codeblock">
+              <div class="cb-head"><span>terminal</span><button class="copy-btn">Copy</button></div>
+              <pre><span class="tok-com"># verify installation</span>
+java -version
+javac -version
+<span class="tok-com"># expect: 17.x.x</span></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <h4>Install MySQL 8 and create the database</h4>
+            <p>Use MySQL Workbench or the CLI. Create a dedicated schema and a service account rather than connecting as root.</p>
+            <div class="codeblock">
+              <div class="cb-head"><span>sql</span><button class="copy-btn">Copy</button></div>
+              <pre><span class="tok-kw">CREATE DATABASE</span> festaura CHARACTER <span class="tok-kw">SET</span> utf8mb4;
+<span class="tok-kw">CREATE USER</span> <span class="tok-str">'festaura_app'</span>@<span class="tok-str">'localhost'</span> <span class="tok-kw">IDENTIFIED BY</span> <span class="tok-str">'changeMe123!'</span>;
+<span class="tok-kw">GRANT ALL PRIVILEGES ON</span> festaura.* <span class="tok-kw">TO</span> <span class="tok-str">'festaura_app'</span>@<span class="tok-str">'localhost'</span>;
+<span class="tok-kw">FLUSH PRIVILEGES</span>;</pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <h4>Install native OpenCV bindings</h4>
+            <p>The Java wrapper needs the native <code>opencv_java470.dll</code> / <code>.so</code> library on your system path, in addition to the Maven artifact you'll add in Step 02. Download the matching build for your OS from the OpenCV releases page and note its folder — you'll point Maven's <code>java.library.path</code> at it.</p>
+            <div class="callout warn"><b>Common trap:</b> a Maven dependency alone gives you the Java classes, not the native library. If face recognition throws <code>UnsatisfiedLinkError</code>, this is why.</div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num">4</div>
+          <div class="step-body">
+            <h4>Set up your IDE</h4>
+            <p>IntelliJ IDEA (Community is enough) or Eclipse with the e(fx)clipse plugin. Install <b>Scene Builder</b> separately for visual FXML editing — it's not bundled with either IDE.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 02 SCAFFOLD -->
+      <div class="module" id="scaffold">
+        <h2 class="section-title">02 · Foundation</h2>
+        <h3 class="module-title">Project Scaffolding</h3>
+        <p class="module-desc">One Maven module keeps things simple for a 3-person team. Structure it by architectural layer, not by feature, so the MVC boundaries stay visible.</p>
+
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <h4>Create the folder layout</h4>
+            <div class="codeblock">
+              <div class="cb-head"><span>project structure</span><button class="copy-btn">Copy</button></div>
+              <pre>festaura/
+├── pom.xml
+└── src/main/
+    ├── java/com/festaura/
+    │   ├── App.java                  <span class="tok-com">// JavaFX entry point</span>
+    │   ├── model/                    <span class="tok-com">// POJOs: Event, Participant, College...</span>
+    │   ├── dao/                      <span class="tok-com">// JDBC data-access classes</span>
+    │   ├── service/                  <span class="tok-com">// business logic per module</span>
+    │   ├── controller/                <span class="tok-com">// FXML controllers</span>
+    │   ├── vision/                   <span class="tok-com">// OpenCV face recognition</span>
+    │   ├── ml/                       <span class="tok-com">// Weka recommendation + prediction</span>
+    │   └── util/                     <span class="tok-com">// DB connection, mail, PDF helpers</span>
+    └── resources/
+        ├── fxml/                     <span class="tok-com">// screen layouts</span>
+        ├── css/                      <span class="tok-com">// JavaFX stylesheets</span>
+        └── db/schema.sql              <span class="tok-com">// Step 03</span></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <h4>Declare dependencies in <code>pom.xml</code></h4>
+            <p>This single block pulls in every library from the tech stack: JavaFX, MySQL connector, Weka, OpenCV, JFreeChart, ZXing, iText7, and JavaMail.</p>
+            <div class="codeblock">
+              <div class="cb-head"><span>pom.xml</span><button class="copy-btn">Copy</button></div>
+              <pre>&lt;dependencies&gt;
+  &lt;dependency&gt;
+    &lt;groupId&gt;org.openjfx&lt;/groupId&gt;
+    &lt;artifactId&gt;javafx-controls&lt;/artifactId&gt;
+    &lt;version&gt;17.0.9&lt;/version&gt;
+  &lt;/dependency&gt;
+  &lt;dependency&gt;
+    &lt;groupId&gt;org.openjfx&lt;/groupId&gt;
+    &lt;artifactId&gt;javafx-fxml&lt;/artifactId&gt;
+    &lt;version&gt;17.0.9&lt;/version&gt;
+  &lt;/dependency&gt;
+  &lt;dependency&gt;
+    &lt;groupId&gt;com.mysql&lt;/groupId&gt;
+    &lt;artifactId&gt;mysql-connector-j&lt;/artifactId&gt;
+    &lt;version&gt;8.3.0&lt;/version&gt;
+  &lt;/dependency&gt;
+  &lt;dependency&gt;
+    &lt;groupId&gt;nz.ac.waikato.cms.weka&lt;/groupId&gt;
+    &lt;artifactId&gt;weka-stable&lt;/artifactId&gt;
+    &lt;version&gt;3.8.6&lt;/version&gt;
+  &lt;/dependency&gt;
+  &lt;dependency&gt;
+    &lt;groupId&gt;org.openpnp&lt;/groupId&gt;
+    &lt;artifactId&gt;opencv&lt;/artifactId&gt;
+    &lt;version&gt;4.7.0-0&lt;/version&gt;
+  &lt;/dependency&gt;
+  &lt;dependency&gt;
+    &lt;groupId&gt;com.github.sarxos&lt;/groupId&gt;
+    &lt;artifactId&gt;webcam-capture&lt;/artifactId&gt;
+    &lt;version&gt;0.3.12&lt;/version&gt;
+  &lt;/dependency&gt;
+  &lt;dependency&gt;
+    &lt;groupId&gt;org.jfree&lt;/groupId&gt;
+    &lt;artifactId&gt;jfreechart&lt;/artifactId&gt;
+    &lt;version&gt;1.5.4&lt;/version&gt;
+  &lt;/dependency&gt;
+  &lt;dependency&gt;
+    &lt;groupId&gt;com.google.zxing&lt;/groupId&gt;
+    &lt;artifactId&gt;core&lt;/artifactId&gt;
+    &lt;version&gt;3.5.3&lt;/version&gt;
+  &lt;/dependency&gt;
+  &lt;dependency&gt;
+    &lt;groupId&gt;com.google.zxing&lt;/groupId&gt;
+    &lt;artifactId&gt;javase&lt;/artifactId&gt;
+    &lt;version&gt;3.5.3&lt;/version&gt;
+  &lt;/dependency&gt;
+  &lt;dependency&gt;
+    &lt;groupId&gt;com.itextpdf&lt;/groupId&gt;
+    &lt;artifactId&gt;itext7-core&lt;/artifactId&gt;
+    &lt;version&gt;8.0.2&lt;/version&gt;
+    &lt;type&gt;pom&lt;/type&gt;
+  &lt;/dependency&gt;
+  &lt;dependency&gt;
+    &lt;groupId&gt;com.sun.mail&lt;/groupId&gt;
+    &lt;artifactId&gt;jakarta.mail&lt;/artifactId&gt;
+    &lt;version&gt;2.0.1&lt;/version&gt;
+  &lt;/dependency&gt;
+&lt;/dependencies&gt;</pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <h4>Write the JavaFX entry point</h4>
+            <div class="codeblock">
+              <div class="cb-head"><span>App.java</span><button class="copy-btn">Copy</button></div>
+              <pre><span class="tok-kw">public class</span> <span class="tok-cls">App</span> <span class="tok-kw">extends</span> Application {
+    <span class="tok-ann">@Override</span>
+    <span class="tok-kw">public void</span> start(Stage stage) <span class="tok-kw">throws</span> Exception {
+        FXMLLoader loader = <span class="tok-kw">new</span> FXMLLoader(getClass().getResource(<span class="tok-str">"/fxml/login.fxml"</span>));
+        Scene scene = <span class="tok-kw">new</span> Scene(loader.load(), <span class="tok-str">1280</span>, <span class="tok-str">800</span>);
+        scene.getStylesheets().add(getClass().getResource(<span class="tok-str">"/css/theme.css"</span>).toExternalForm());
+        stage.setTitle(<span class="tok-str">"FestAura — Smart Campus Event Experience Platform"</span>);
+        stage.setScene(scene);
+        stage.show();
+    }
+
+    <span class="tok-kw">public static void</span> main(String[] args) { launch(args); }
+}</pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="milestone">CHECKPOINT — <code>mvn javafx:run</code> should open a blank login window</div>
+      </div>
+
+      <!-- 03 DATABASE -->
+      <div class="module" id="database">
+        <h2 class="section-title">03 · Foundation</h2>
+        <h3 class="module-title">Database Schema</h3>
+        <p class="module-desc">Start with the eleven tables that unblock every other module — colleges, users/roles, events, registrations, and the ML/vision support tables. Grow to the full 28-table schema (see the synopsis document) as each module needs it.</p>
+
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <h4>Core schema — <code>src/main/resources/db/schema.sql</code></h4>
+            <div class="codeblock">
+              <div class="cb-head"><span>schema.sql</span><button class="copy-btn">Copy</button></div>
+              <pre><span class="tok-kw">CREATE TABLE</span> colleges (
+  id            INT AUTO_INCREMENT PRIMARY KEY,
+  name          VARCHAR(150) NOT NULL,
+  city          VARCHAR(100),
+  logo_path     VARCHAR(255),
+  max_participants INT DEFAULT 100
+);
+
+<span class="tok-kw">CREATE TABLE</span> roles (
+  id    INT AUTO_INCREMENT PRIMARY KEY,
+  name  ENUM(<span class="tok-str">'SUPER_ADMIN'</span>,<span class="tok-str">'COORDINATOR'</span>,<span class="tok-str">'EVENT_MANAGER'</span>,
+              <span class="tok-str">'PARTICIPANT'</span>,<span class="tok-str">'VOLUNTEER'</span>,<span class="tok-str">'SPONSOR'</span>) NOT NULL
+);
+
+<span class="tok-kw">CREATE TABLE</span> users (
+  id            INT AUTO_INCREMENT PRIMARY KEY,
+  college_id    INT REFERENCES colleges(id),
+  role_id       INT REFERENCES roles(id),
+  full_name     VARCHAR(150) NOT NULL,
+  email         VARCHAR(150) UNIQUE NOT NULL,
+  password_hash VARCHAR(255) NOT NULL,
+  photo_path    VARCHAR(255),
+  created_at    TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+<span class="tok-kw">CREATE TABLE</span> face_encodings (
+  id          INT AUTO_INCREMENT PRIMARY KEY,
+  user_id     INT UNIQUE REFERENCES users(id),
+  encoding    BLOB NOT NULL,        <span class="tok-com">-- serialized OpenCV feature vector</span>
+  created_at  TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+<span class="tok-kw">CREATE TABLE</span> events (
+  id                INT AUTO_INCREMENT PRIMARY KEY,
+  name              VARCHAR(150) NOT NULL,
+  category          ENUM(<span class="tok-str">'TECHNICAL'</span>,<span class="tok-str">'CULTURAL'</span>,<span class="tok-str">'SPORTS'</span>,<span class="tok-str">'LITERARY'</span>),
+  status            ENUM(<span class="tok-str">'DRAFT'</span>,<span class="tok-str">'PUBLISHED'</span>,<span class="tok-str">'REG_OPEN'</span>,<span class="tok-str">'REG_CLOSED'</span>,
+                          <span class="tok-str">'ONGOING'</span>,<span class="tok-str">'RESULTS_DECLARED'</span>,<span class="tok-str">'CLOSED'</span>) DEFAULT <span class="tok-str">'DRAFT'</span>,
+  venue             VARCHAR(150),
+  event_date        DATETIME,
+  team_min          INT DEFAULT 1,
+  team_max          INT DEFAULT 1,
+  entry_fee         DECIMAL(8,2) DEFAULT 0,
+  max_participants  INT
+);
+
+<span class="tok-kw">CREATE TABLE</span> event_registrations (
+  id           INT AUTO_INCREMENT PRIMARY KEY,
+  event_id     INT REFERENCES events(id),
+  user_id      INT REFERENCES users(id),
+  team_id      INT NULL,
+  registered_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  UNIQUE KEY uq_reg (event_id, user_id)
+);
+
+<span class="tok-kw">CREATE TABLE</span> entry_logs (
+  id          INT AUTO_INCREMENT PRIMARY KEY,
+  event_id    INT REFERENCES events(id),
+  user_id     INT REFERENCES users(id),
+  method      ENUM(<span class="tok-str">'QR'</span>,<span class="tok-str">'FACE'</span>) NOT NULL,
+  scanned_at  TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+<span class="tok-kw">CREATE TABLE</span> results (
+  id        INT AUTO_INCREMENT PRIMARY KEY,
+  event_id  INT REFERENCES events(id),
+  user_id   INT REFERENCES users(id),
+  position  TINYINT
+);
+
+<span class="tok-kw">CREATE TABLE</span> certificates (
+  id               INT AUTO_INCREMENT PRIMARY KEY,
+  result_id        INT REFERENCES results(id),
+  certificate_uid  VARCHAR(40) UNIQUE NOT NULL,
+  pdf_path         VARCHAR(255),
+  issued_at        TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+<span class="tok-kw">CREATE TABLE</span> feedback (
+  id         INT AUTO_INCREMENT PRIMARY KEY,
+  event_id   INT REFERENCES events(id),
+  user_id    INT REFERENCES users(id),
+  rating     TINYINT CHECK (rating BETWEEN 1 AND 5),
+  comment    TEXT
+);
+
+<span class="tok-kw">CREATE TABLE</span> ml_recommendations (
+  id          INT AUTO_INCREMENT PRIMARY KEY,
+  user_id     INT REFERENCES users(id),
+  event_id    INT REFERENCES events(id),
+  score       DECIMAL(5,4),
+  generated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);</pre>
+            </div>
+            <div class="callout">The full synopsis lists <b>28 tables</b> in total (teams, schedules, sponsors, volunteers, payments, ml_clusters, ml_predictions, etc.). Add each as the module that needs it is built — don't pre-build tables you won't touch for weeks.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 04 MODELS/DAO -->
+      <div class="module" id="models">
+        <h2 class="section-title">04 · Foundation</h2>
+        <h3 class="module-title">Models &amp; DAO Layer</h3>
+        <p class="module-desc">A thin connection manager, a plain POJO per table, and one DAO class per entity. This is the layer every service in later modules calls into — get its shape right early.</p>
+
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <h4>Connection manager</h4>
+            <div class="codeblock">
+              <div class="cb-head"><span>util/Db.java</span><button class="copy-btn">Copy</button></div>
+              <pre><span class="tok-kw">public class</span> <span class="tok-cls">Db</span> {
+    <span class="tok-kw">private static final</span> String URL  = <span class="tok-str">"jdbc:mysql://localhost:3306/festaura"</span>;
+    <span class="tok-kw">private static final</span> String USER = <span class="tok-str">"festaura_app"</span>;
+    <span class="tok-kw">private static final</span> String PASS = <span class="tok-str">"changeMe123!"</span>;
+
+    <span class="tok-kw">public static</span> Connection get() <span class="tok-kw">throws</span> SQLException {
+        <span class="tok-kw">return</span> DriverManager.getConnection(URL, USER, PASS);
+    }
+}</pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <h4>Model + DAO pair (Event)</h4>
+            <div class="codeblock">
+              <div class="cb-head"><span>model/Event.java</span><button class="copy-btn">Copy</button></div>
+              <pre><span class="tok-kw">public class</span> <span class="tok-cls">Event</span> {
+    <span class="tok-kw">private int</span> id;
+    <span class="tok-kw">private</span> String name, category, status, venue;
+    <span class="tok-kw">private</span> LocalDateTime eventDate;
+    <span class="tok-kw">private int</span> teamMin, teamMax, maxParticipants;
+    <span class="tok-kw">private</span> BigDecimal entryFee;
+    <span class="tok-com">// constructor, getters, setters</span>
+}</pre>
+            </div>
+            <div class="codeblock">
+              <div class="cb-head"><span>dao/EventDao.java</span><button class="copy-btn">Copy</button></div>
+              <pre><span class="tok-kw">public class</span> <span class="tok-cls">EventDao</span> {
+
+    <span class="tok-kw">public</span> List&lt;Event&gt; findByStatus(String status) <span class="tok-kw">throws</span> SQLException {
+        String sql = <span class="tok-str">"SELECT * FROM events WHERE status = ?"</span>;
+        <span class="tok-kw">try</span> (Connection c = Db.get();
+             PreparedStatement ps = c.prepareStatement(sql)) {
+            ps.setString(<span class="tok-str">1</span>, status);
+            ResultSet rs = ps.executeQuery();
+            List&lt;Event&gt; events = <span class="tok-kw">new</span> ArrayList&lt;&gt;();
+            <span class="tok-kw">while</span> (rs.next()) events.add(mapRow(rs));
+            <span class="tok-kw">return</span> events;
+        }
+    }
+
+    <span class="tok-kw">public void</span> updateStatus(<span class="tok-kw">int</span> eventId, String newStatus) <span class="tok-kw">throws</span> SQLException {
+        String sql = <span class="tok-str">"UPDATE events SET status = ? WHERE id = ?"</span>;
+        <span class="tok-kw">try</span> (Connection c = Db.get();
+             PreparedStatement ps = c.prepareStatement(sql)) {
+            ps.setString(<span class="tok-str">1</span>, newStatus);
+            ps.setInt(<span class="tok-str">2</span>, eventId);
+            ps.executeUpdate();
+        }
+    }
+
+    <span class="tok-kw">private</span> Event mapRow(ResultSet rs) <span class="tok-kw">throws</span> SQLException {
+        Event e = <span class="tok-kw">new</span> Event();
+        e.setId(rs.getInt(<span class="tok-str">"id"</span>));
+        e.setName(rs.getString(<span class="tok-str">"name"</span>));
+        e.setStatus(rs.getString(<span class="tok-str">"status"</span>));
+        <span class="tok-com">// ...remaining fields</span>
+        <span class="tok-kw">return</span> e;
+    }
+}</pre>
+            </div>
+            <p>Repeat this pair for <code>User</code>, <code>College</code>, <code>Registration</code>, and every other core table. Keep SQL entirely inside DAO classes — services and controllers never see a <code>ResultSet</code>.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 05 AUTH -->
+      <div class="module" id="auth">
+        <h2 class="section-title">05 · Foundation</h2>
+        <h3 class="module-title">Authentication &amp; Role Management</h3>
+        <p class="module-desc">One login screen, six roles, one session object. Hash passwords — never store them in plaintext, even for a student project.</p>
+
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <h4>Password hashing with BCrypt</h4>
+            <p>Add <code>org.mindrot:jbcrypt:0.4</code> to <code>pom.xml</code>.</p>
+            <div class="codeblock">
+              <div class="cb-head"><span>service/AuthService.java</span><button class="copy-btn">Copy</button></div>
+              <pre><span class="tok-kw">public class</span> <span class="tok-cls">AuthService</span> {
+    <span class="tok-kw">private final</span> UserDao userDao = <span class="tok-kw">new</span> UserDao();
+
+    <span class="tok-kw">public</span> Optional&lt;User&gt; login(String email, String plainPassword) <span class="tok-kw">throws</span> SQLException {
+        Optional&lt;User&gt; user = userDao.findByEmail(email);
+        <span class="tok-kw">if</span> (user.isPresent() &amp;&amp;
+            BCrypt.checkpw(plainPassword, user.get().getPasswordHash())) {
+            <span class="tok-kw">return</span> user;
+        }
+        <span class="tok-kw">return</span> Optional.empty();
+    }
+
+    <span class="tok-kw">public</span> String hash(String plainPassword) {
+        <span class="tok-kw">return</span> BCrypt.hashpw(plainPassword, BCrypt.gensalt(<span class="tok-str">12</span>));
+    }
+}</pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <h4>A single-instance session holder</h4>
+            <p>JavaFX has no built-in session concept — a simple singleton carries the logged-in user across FXML controllers.</p>
+            <div class="codeblock">
+              <div class="cb-head"><span>util/Session.java</span><button class="copy-btn">Copy</button></div>
+              <pre><span class="tok-kw">public class</span> <span class="tok-cls">Session</span> {
+    <span class="tok-kw">private static</span> Session instance;
+    <span class="tok-kw">private</span> User currentUser;
+
+    <span class="tok-kw">public static</span> Session getInstance() {
+        <span class="tok-kw">if</span> (instance == <span class="tok-kw">null</span>) instance = <span class="tok-kw">new</span> Session();
+        <span class="tok-kw">return</span> instance;
+    }
+    <span class="tok-kw">public</span> User getCurrentUser() { <span class="tok-kw">return</span> currentUser; }
+    <span class="tok-kw">public void</span> setCurrentUser(User u) { currentUser = u; }
+    <span class="tok-kw">public boolean</span> hasRole(String role) {
+        <span class="tok-kw">return</span> currentUser != <span class="tok-kw">null</span> &amp;&amp; currentUser.getRole().equals(role);
+    }
+}</pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="milestone">CHECKPOINT — log in as a seeded user and land on a role-specific dashboard stub</div>
+      </div>
+
+      <!-- 06 GUI SHELL -->
+      <div class="module" id="gui">
+        <h2 class="section-title">06 · Core Platform</h2>
+        <h3 class="module-title">JavaFX GUI Shell</h3>
+        <p class="module-desc">Build the 25-screen navigation shell before filling in real content — a <code>BorderPane</code> host with a swappable center region is enough for every role.</p>
+
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <h4>Sample FXML screen</h4>
+            <div class="codeblock">
+              <div class="cb-head"><span>fxml/login.fxml</span><button class="copy-btn">Copy</button></div>
+              <pre>&lt;VBox xmlns:fx="http://javafx.com/fxml" fx:controller="com.festaura.controller.LoginController"
+      spacing="14" alignment="CENTER" styleClass="login-card"&gt;
+    &lt;Label text="FestAura" styleClass="brand-label"/&gt;
+    &lt;TextField fx:id="emailField" promptText="College email"/&gt;
+    &lt;PasswordField fx:id="passwordField" promptText="Password"/&gt;
+    &lt;Button text="Sign in" onAction="#handleLogin"/&gt;
+    &lt;Label fx:id="errorLabel" styleClass="error-text"/&gt;
+&lt;/VBox&gt;</pre>
+            </div>
+            <div class="codeblock">
+              <div class="cb-head"><span>controller/LoginController.java</span><button class="copy-btn">Copy</button></div>
+              <pre><span class="tok-kw">public class</span> <span class="tok-cls">LoginController</span> {
+    <span class="tok-ann">@FXML</span> <span class="tok-kw">private</span> TextField emailField;
+    <span class="tok-ann">@FXML</span> <span class="tok-kw">private</span> PasswordField passwordField;
+    <span class="tok-ann">@FXML</span> <span class="tok-kw">private</span> Label errorLabel;
+    <span class="tok-kw">private final</span> AuthService authService = <span class="tok-kw">new</span> AuthService();
+
+    <span class="tok-ann">@FXML</span>
+    <span class="tok-kw">private void</span> handleLogin() <span class="tok-kw">throws</span> Exception {
+        <span class="tok-kw">var</span> user = authService.login(emailField.getText(), passwordField.getText());
+        <span class="tok-kw">if</span> (user.isPresent()) {
+            Session.getInstance().setCurrentUser(user.get());
+            SceneRouter.toDashboardFor(user.get().getRole());
+        } <span class="tok-kw">else</span> {
+            errorLabel.setText(<span class="tok-str">"Invalid email or password"</span>);
+        }
+    }
+}</pre>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 07 EVENTS -->
+      <div class="module" id="events">
+        <h2 class="section-title">07 · Core Platform</h2>
+        <h3 class="module-title">Event Lifecycle</h3>
+        <p class="module-desc">The status-flow engine every other module hangs off — publishing, registration windows, and the automatic emails that fire on each transition.</p>
+
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <h4>State machine + notification hook</h4>
+            <div class="codeblock">
+              <div class="cb-head"><span>service/EventService.java</span><button class="copy-btn">Copy</button></div>
+              <pre><span class="tok-kw">public class</span> <span class="tok-cls">EventService</span> {
+    <span class="tok-kw">private static final</span> List&lt;String&gt; FLOW = List.of(
+        <span class="tok-str">"DRAFT"</span>, <span class="tok-str">"PUBLISHED"</span>, <span class="tok-str">"REG_OPEN"</span>, <span class="tok-str">"REG_CLOSED"</span>,
+        <span class="tok-str">"ONGOING"</span>, <span class="tok-str">"RESULTS_DECLARED"</span>, <span class="tok-str">"CLOSED"</span>);
+
+    <span class="tok-kw">private final</span> EventDao eventDao = <span class="tok-kw">new</span> EventDao();
+    <span class="tok-kw">private final</span> RegistrationDao regDao = <span class="tok-kw">new</span> RegistrationDao();
+    <span class="tok-kw">private final</span> NotificationService notify = <span class="tok-kw">new</span> NotificationService();
+
+    <span class="tok-kw">public void</span> advanceStatus(<span class="tok-kw">int</span> eventId) <span class="tok-kw">throws</span> Exception {
+        Event event = eventDao.findById(eventId);
+        <span class="tok-kw">int</span> next = FLOW.indexOf(event.getStatus()) + <span class="tok-str">1</span>;
+        <span class="tok-kw">if</span> (next &gt;= FLOW.size()) <span class="tok-kw">return</span>;
+
+        String newStatus = FLOW.get(next);
+        eventDao.updateStatus(eventId, newStatus);
+
+        List&lt;User&gt; registered = regDao.findParticipantsFor(eventId);
+        notify.broadcastStatusChange(event, newStatus, registered);
+    }
+}</pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <h4>Conflict detection for the schedule builder</h4>
+            <div class="codeblock">
+              <div class="cb-head"><span>service/ScheduleService.java</span><button class="copy-btn">Copy</button></div>
+              <pre><span class="tok-kw">public boolean</span> hasConflict(String venue, LocalDateTime start, LocalDateTime end) <span class="tok-kw">throws</span> SQLException {
+    List&lt;Event&gt; sameVenue = eventDao.findByVenue(venue);
+    <span class="tok-kw">return</span> sameVenue.stream().anyMatch(e -&gt;
+        start.isBefore(e.getEventEnd()) &amp;&amp; end.isAfter(e.getEventDate())
+    );
+}</pre>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 08 QR -->
+      <div class="module" id="qr">
+        <h2 class="section-title">08 · Core Platform</h2>
+        <h3 class="module-title">QR Entry Pass</h3>
+        <p class="module-desc">ZXing generates and reads the QR image; the payload is just the registration ID, kept opaque with a signed hash so gate volunteers can't forge one by hand.</p>
+
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <h4>Generate the pass</h4>
+            <div class="codeblock">
+              <div class="cb-head"><span>service/QrService.java</span><button class="copy-btn">Copy</button></div>
+              <pre><span class="tok-kw">public class</span> <span class="tok-cls">QrService</span> {
+    <span class="tok-kw">public</span> BufferedImage generate(<span class="tok-kw">int</span> registrationId) <span class="tok-kw">throws</span> WriterException {
+        String payload = registrationId + <span class="tok-str">":"</span> + sign(registrationId);
+        BitMatrix matrix = <span class="tok-kw">new</span> MultiFormatWriter().encode(
+            payload, BarcodeFormat.QR_CODE, <span class="tok-str">300</span>, <span class="tok-str">300</span>);
+        <span class="tok-kw">return</span> MatrixToImageWriter.toBufferedImage(matrix);
+    }
+
+    <span class="tok-kw">private</span> String sign(<span class="tok-kw">int</span> id) {
+        <span class="tok-kw">return</span> DigestUtils.sha256Hex(id + <span class="tok-str">"festaura-secret"</span>).substring(<span class="tok-str">0</span>, <span class="tok-str">10</span>);
+    }
+}</pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <h4>Scan and validate at the gate</h4>
+            <div class="codeblock">
+              <div class="cb-head"><span>service/QrScanService.java</span><button class="copy-btn">Copy</button></div>
+              <pre><span class="tok-kw">public boolean</span> validate(String scannedPayload) {
+    String[] parts = scannedPayload.split(<span class="tok-str">":"</span>);
+    <span class="tok-kw">int</span> regId = Integer.parseInt(parts[<span class="tok-str">0</span>]);
+    <span class="tok-kw">return</span> parts[<span class="tok-str">1</span>].equals(sign(regId)) &amp;&amp; !alreadyScanned(regId);
+}</pre>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 09 VISION -->
+      <div class="module" id="vision">
+        <h2 class="section-title">09 · Vision · Mind · Pulse</h2>
+        <h3 class="module-title">Face Recognition Entry</h3>
+        <p class="module-desc">The core innovation. Enrolment happens once at registration; matching happens live at the gate against every registrant for that event.</p>
+
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <h4>Load OpenCV and validate the uploaded photo</h4>
+            <div class="codeblock">
+              <div class="cb-head"><span>vision/PhotoValidator.java</span><button class="copy-btn">Copy</button></div>
+              <pre><span class="tok-kw">public class</span> <span class="tok-cls">PhotoValidator</span> {
+    <span class="tok-kw">static</span> { System.loadLibrary(Core.NATIVE_LIBRARY_NAME); }
+
+    <span class="tok-kw">private final</span> CascadeClassifier faceDetector =
+        <span class="tok-kw">new</span> CascadeClassifier(<span class="tok-str">"haarcascade_frontalface_default.xml"</span>);
+
+    <span class="tok-kw">public</span> ValidationResult validate(Mat image) {
+        MatOfRect faces = <span class="tok-kw">new</span> MatOfRect();
+        faceDetector.detectMultiScale(image, faces);
+
+        <span class="tok-kw">if</span> (faces.toArray().length == <span class="tok-str">0</span>)
+            <span class="tok-kw">return</span> ValidationResult.reject(<span class="tok-str">"No face detected. Upload a clear front-facing photo."</span>);
+        <span class="tok-kw">if</span> (faces.toArray().length &gt; <span class="tok-str">1</span>)
+            <span class="tok-kw">return</span> ValidationResult.reject(<span class="tok-str">"Multiple faces detected. Upload a solo photo."</span>);
+        <span class="tok-kw">if</span> (isBlurry(image))
+            <span class="tok-kw">return</span> ValidationResult.reject(<span class="tok-str">"Image is too blurry."</span>);
+
+        <span class="tok-kw">return</span> ValidationResult.accept(faces.toArray()[<span class="tok-str">0</span>]);
+    }
+
+    <span class="tok-kw">private boolean</span> isBlurry(Mat image) {
+        Mat laplacian = <span class="tok-kw">new</span> Mat();
+        Imgproc.Laplacian(image, laplacian, CvType.CV_64F);
+        MatOfDouble mean = <span class="tok-kw">new</span> MatOfDouble(), stddev = <span class="tok-kw">new</span> MatOfDouble();
+        Core.meanStdDev(laplacian, mean, stddev);
+        <span class="tok-kw">return</span> Math.pow(stddev.get(<span class="tok-str">0</span>,<span class="tok-str">0</span>)[<span class="tok-str">0</span>], <span class="tok-str">2</span>) &lt; <span class="tok-str">100.0</span>; <span class="tok-com">// tune threshold</span>
+    }
+}</pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <h4>Enroll a face encoding at registration</h4>
+            <div class="codeblock">
+              <div class="cb-head"><span>vision/FaceEncoder.java</span><button class="copy-btn">Copy</button></div>
+              <pre><span class="tok-kw">public class</span> <span class="tok-cls">FaceEncoder</span> {
+    <span class="tok-kw">private final</span> LBPHFaceRecognizer recognizer = LBPHFaceRecognizer.create();
+
+    <span class="tok-kw">public byte</span>[] encode(Mat faceRoi) {
+        Mat gray = <span class="tok-kw">new</span> Mat();
+        Imgproc.cvtColor(faceRoi, gray, Imgproc.COLOR_BGR2GRAY);
+        Imgproc.resize(gray, gray, <span class="tok-kw">new</span> Size(<span class="tok-str">200</span>, <span class="tok-str">200</span>));
+        <span class="tok-kw">return</span> matToBytes(gray); <span class="tok-com">// store this BLOB in face_encodings</span>
+    }
+}</pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <h4>Match a live webcam frame at the gate</h4>
+            <div class="codeblock">
+              <div class="cb-head"><span>vision/GateMatcher.java</span><button class="copy-btn">Copy</button></div>
+              <pre><span class="tok-kw">public</span> Optional&lt;Integer&gt; matchAgainst(Mat liveFrame, <span class="tok-kw">int</span> eventId) <span class="tok-kw">throws</span> SQLException {
+    List&lt;FaceEncoding&gt; registrants = faceEncodingDao.findByEvent(eventId);
+    Mat liveEncoded = encoder.encode(liveFrame);
+
+    <span class="tok-kw">return</span> registrants.stream()
+        .filter(r -&gt; distance(liveEncoded, r.getEncoding()) &lt; MATCH_THRESHOLD)
+        .map(FaceEncoding::getUserId)
+        .findFirst();
+}</pre>
+            </div>
+            <div class="callout">In production student builds, most teams swap the OpenCV LBPH recognizer for a pretrained embedding model (e.g., via a small ONNX runtime call) once accuracy on varied lighting becomes the bottleneck — LBPH is the right starting point, not necessarily the final one.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 10 MIND -->
+      <div class="module" id="mind">
+        <h2 class="section-title">10 · Vision · Mind · Pulse</h2>
+        <h3 class="module-title">Recommendation Engine (Weka)</h3>
+        <p class="module-desc">KNN for personalised recommendations, a Decision Tree for no-show prediction — both trained directly from your MySQL data via Weka's <code>Instances</code> API.</p>
+
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <h4>Build a training set from participation history</h4>
+            <div class="codeblock">
+              <div class="cb-head"><span>ml/RecommendationEngine.java</span><button class="copy-btn">Copy</button></div>
+              <pre><span class="tok-kw">public class</span> <span class="tok-cls">RecommendationEngine</span> {
+
+    <span class="tok-kw">public</span> List&lt;Integer&gt; recommendFor(<span class="tok-kw">int</span> userId) <span class="tok-kw">throws</span> Exception {
+        Instances dataset = buildFeatureSet(); <span class="tok-com">// college, category history, cluster label</span>
+        dataset.setClassIndex(dataset.numAttributes() - <span class="tok-str">1</span>);
+
+        IBk knn = <span class="tok-kw">new</span> IBk(<span class="tok-str">5</span>); <span class="tok-com">// k = 5</span>
+        knn.buildClassifier(dataset);
+
+        Instance target = buildFeatureVectorFor(userId, dataset);
+        <span class="tok-kw">double</span>[] distribution = knn.distributionForInstance(target);
+
+        <span class="tok-kw">return</span> rankEventsByScore(distribution);
+    }
+}</pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <h4>No-show prediction with a Decision Tree</h4>
+            <div class="codeblock">
+              <div class="cb-head"><span>ml/NoShowPredictor.java</span><button class="copy-btn">Copy</button></div>
+              <pre><span class="tok-kw">public class</span> <span class="tok-cls">NoShowPredictor</span> {
+
+    <span class="tok-kw">public</span> ExpectedAttendance predict(<span class="tok-kw">int</span> eventId) <span class="tok-kw">throws</span> Exception {
+        Instances training = buildTrainingSet(); <span class="tok-com">// reg. timing, college distance, past no-shows</span>
+        training.setClassIndex(training.numAttributes() - <span class="tok-str">1</span>);
+
+        J48 tree = <span class="tok-kw">new</span> J48(); <span class="tok-com">// Weka's C4.5 decision tree</span>
+        tree.buildClassifier(training);
+
+        List&lt;Instance&gt; registrants = buildInstancesFor(eventId);
+        <span class="tok-kw">long</span> predictedShowUps = registrants.stream()
+            .filter(inst -&gt; safeClassify(tree, inst) == SHOW_UP_CLASS)
+            .count();
+
+        <span class="tok-kw">return new</span> ExpectedAttendance(registrants.size(), predictedShowUps);
+    }
+}</pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <h4>Interest clustering with K-Means</h4>
+            <div class="codeblock">
+              <div class="cb-head"><span>ml/InterestClustering.java</span><button class="copy-btn">Copy</button></div>
+              <pre>SimpleKMeans kMeans = <span class="tok-kw">new</span> SimpleKMeans();
+kMeans.setNumClusters(<span class="tok-str">4</span>); <span class="tok-com">// Tech / Cultural / Sports / All-rounder</span>
+kMeans.buildClusterer(participantFeatureSet);
+<span class="tok-kw">int</span> clusterId = kMeans.clusterInstance(targetInstance);</pre>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 11 PULSE -->
+      <div class="module" id="pulse">
+        <h2 class="section-title">11 · Vision · Mind · Pulse</h2>
+        <h3 class="module-title">Analytics Dashboard (JFreeChart)</h3>
+        <p class="module-desc">Poll the database on a timer and refresh the chart datasets in place — JFreeChart repaints automatically once the underlying dataset changes.</p>
+
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <h4>A live-updating bar chart embedded in JavaFX</h4>
+            <div class="codeblock">
+              <div class="cb-head"><span>controller/AnalyticsController.java</span><button class="copy-btn">Copy</button></div>
+              <pre><span class="tok-kw">public class</span> <span class="tok-cls">AnalyticsController</span> {
+    <span class="tok-kw">private final</span> DefaultCategoryDataset dataset = <span class="tok-kw">new</span> DefaultCategoryDataset();
+
+    <span class="tok-ann">@FXML</span>
+    <span class="tok-kw">public void</span> initialize() {
+        JFreeChart chart = ChartFactory.createBarChart(
+            <span class="tok-str">"College-wise Participation"</span>, <span class="tok-str">"College"</span>, <span class="tok-str">"Registrations"</span>, dataset);
+        ChartViewer viewer = <span class="tok-kw">new</span> ChartViewer(chart); <span class="tok-com">// org.jfree.chart.fx</span>
+        chartContainer.getChildren().add(viewer);
+
+        Timeline refresh = <span class="tok-kw">new</span> Timeline(
+            <span class="tok-kw">new</span> KeyFrame(Duration.seconds(<span class="tok-str">10</span>), e -&gt; refreshDataset()));
+        refresh.setCycleCount(Animation.INDEFINITE);
+        refresh.play();
+    }
+
+    <span class="tok-kw">private void</span> refreshDataset() {
+        Map&lt;String, Integer&gt; counts = analyticsDao.collegeWiseCounts();
+        Platform.runLater(() -&gt; {
+            dataset.clear();
+            counts.forEach((college, count) -&gt; dataset.addValue(count, <span class="tok-str">"Registrations"</span>, college));
+        });
+    }
+}</pre>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 12 CERTIFICATES -->
+      <div class="module" id="certificates">
+        <h2 class="section-title">12 · Automation</h2>
+        <h3 class="module-title">Certificate Generation</h3>
+        <p class="module-desc">Fires automatically when a result is entered. Each PDF gets a unique verifiable ID stored alongside its record.</p>
+
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <h4>Generate a PDF with iText7</h4>
+            <div class="codeblock">
+              <div class="cb-head"><span>service/CertificateService.java</span><button class="copy-btn">Copy</button></div>
+              <pre><span class="tok-kw">public class</span> <span class="tok-cls">CertificateService</span> {
+
+    <span class="tok-kw">public</span> File generate(User winner, Event event, <span class="tok-kw">int</span> position) <span class="tok-kw">throws</span> Exception {
+        String uid = <span class="tok-str">"FA-"</span> + UUID.randomUUID().toString().substring(<span class="tok-str">0</span>, <span class="tok-str">8</span>).toUpperCase();
+        File file = <span class="tok-kw">new</span> File(<span class="tok-str">"certificates/"</span> + uid + <span class="tok-str">".pdf"</span>);
+
+        <span class="tok-kw">try</span> (PdfWriter writer = <span class="tok-kw">new</span> PdfWriter(file);
+             PdfDocument pdf = <span class="tok-kw">new</span> PdfDocument(writer);
+             Document doc = <span class="tok-kw">new</span> Document(pdf, PageSize.A4.rotate())) {
+
+            doc.add(<span class="tok-kw">new</span> Paragraph(<span class="tok-str">"Certificate of Achievement"</span>).setFontSize(<span class="tok-str">28</span>));
+            doc.add(<span class="tok-kw">new</span> Paragraph(winner.getFullName()).setFontSize(<span class="tok-str">20</span>));
+            doc.add(<span class="tok-kw">new</span> Paragraph(ordinal(position) + <span class="tok-str">" Place — "</span> + event.getName()));
+            doc.add(<span class="tok-kw">new</span> Paragraph(<span class="tok-str">"Verify at festaura.app/verify/"</span> + uid).setFontSize(<span class="tok-str">9</span>));
+        }
+
+        certificateDao.save(winner, event, uid, file.getPath());
+        <span class="tok-kw">return</span> file;
+    }
+}</pre>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 13 EMAIL -->
+      <div class="module" id="email">
+        <h2 class="section-title">13 · Automation</h2>
+        <h3 class="module-title">Email Automation</h3>
+        <p class="module-desc">One notification service, called from every module — event status changes, certificates, payments — so the SMTP config lives in exactly one place.</p>
+
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <h4>Reusable mail sender</h4>
+            <div class="codeblock">
+              <div class="cb-head"><span>service/NotificationService.java</span><button class="copy-btn">Copy</button></div>
+              <pre><span class="tok-kw">public class</span> <span class="tok-cls">NotificationService</span> {
+    <span class="tok-kw">private final</span> Session mailSession = buildSession();
+
+    <span class="tok-kw">public void</span> send(String toEmail, String subject, String body) <span class="tok-kw">throws</span> MessagingException {
+        MimeMessage message = <span class="tok-kw">new</span> MimeMessage(mailSession);
+        message.setFrom(<span class="tok-kw">new</span> InternetAddress(<span class="tok-str">"noreply@festaura.app"</span>));
+        message.addRecipient(Message.RecipientType.TO, <span class="tok-kw">new</span> InternetAddress(toEmail));
+        message.setSubject(subject);
+        message.setText(body);
+        Transport.send(message);
+    }
+
+    <span class="tok-kw">public void</span> broadcastStatusChange(Event event, String newStatus, List&lt;User&gt; recipients) {
+        recipients.forEach(u -&gt; {
+            <span class="tok-kw">try</span> {
+                send(u.getEmail(), event.getName() + <span class="tok-str">" — status update"</span>,
+                     <span class="tok-str">"Status changed to "</span> + newStatus);
+            } <span class="tok-kw">catch</span> (MessagingException ex) { logger.warn(<span class="tok-str">"Email failed for "</span> + u.getEmail(), ex); }
+        });
+    }
+}</pre>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 14 TESTING -->
+      <div class="module" id="testing">
+        <h2 class="section-title">14 · Ship It</h2>
+        <h3 class="module-title">Testing &amp; Packaging</h3>
+        <p class="module-desc">Three layers of testing and one Maven command to produce the runnable JAR you'll demo from.</p>
+
+        <table>
+          <tr><th>Level</th><th>Covers</th><th>Tooling</th></tr>
+          <tr><td>Unit</td><td>DAO methods, service logic in isolation</td><td>JUnit 5 + an in-memory H2 test schema</td></tr>
+          <tr><td>Integration</td><td>Cross-module flows — e.g. result entry → certificate → email</td><td>JUnit 5 against a disposable MySQL test DB</td></tr>
+          <tr><td>User Acceptance</td><td>Full role walk-throughs with seeded fest data</td><td>Manual scripted test passes per role</td></tr>
+        </table>
+
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <h4>Package as an executable JAR</h4>
+            <div class="codeblock">
+              <div class="cb-head"><span>terminal</span><button class="copy-btn">Copy</button></div>
+              <pre>mvn clean package
+java --module-path <span class="tok-str">"$JAVAFX_HOME/lib"</span> --add-modules javafx.controls,javafx.fxml \
+     -jar target/festaura-1.0.jar</pre>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 15 NEXT -->
+      <div class="module" id="next" style="border-bottom:none;">
+        <h2 class="section-title">15 · Ship It</h2>
+        <h3 class="module-title">What's Next</h3>
+        <p class="module-desc">Once the core loop works end-to-end, these extend it without touching the architecture above.</p>
+        <ul class="plain">
+          <li><b>Seed realistic demo data</b> — a SQL seed script with 15–20 colleges and 40+ events makes the ML modules and dashboards look convincing at viva, not empty.</li>
+          <li><b>Volunteer &amp; sponsor modules</b> — reuse the DAO/service pattern from Events; they're the same shape with different fields.</li>
+          <li><b>Revenue dashboard</b> — a straightforward JFreeChart pie/bar pair over the <code>payments</code> and <code>sponsorship_amounts</code> tables.</li>
+          <li><b>Division of work</b> — Student 1 owns DB + ML, Student 2 owns GUI + Vision, Student 3 owns Pulse + Automation, matching the blueprint's team split.</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="finalcta">
+      <h3>Build it module by module.</h3>
+      <p>Every checkpoint above is a working, demoable slice — commit after each one.</p>
+      <div class="stackrow">
+        <span class="chip">MVC throughout</span>
+        <span class="chip">DAO isolates SQL</span>
+        <span class="chip">One service per module</span>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script>
+// active-link highlighting + progress bar
+const sections = Array.from(document.querySelectorAll('.module, .hero'));
+const links = Array.from(document.querySelectorAll('.navlink'));
+const fill = document.getElementById('progressFill');
+
+function onScroll(){
+  const scrollTop = window.scrollY;
+  const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+  fill.style.width = (docHeight > 0 ? (scrollTop / docHeight) * 100 : 0) + '%';
+
+  let currentId = sections[0].id;
+  for(const sec of sections){
+    const rect = sec.getBoundingClientRect();
+    if(rect.top <= 140) currentId = sec.id;
+  }
+  links.forEach(l => l.classList.toggle('active', l.dataset.target === currentId));
+}
+window.addEventListener('scroll', onScroll, { passive:true });
+onScroll();
+
+links.forEach(l => {
+  l.addEventListener('click', e => {
+    e.preventDefault();
+    const target = document.getElementById(l.dataset.target);
+    if(target) window.scrollTo({ top: target.offsetTop - 20, behavior:'smooth' });
+  });
+});
+
+// copy buttons
+document.querySelectorAll('.copy-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const pre = btn.closest('.codeblock').querySelector('pre');
+    const text = pre.innerText;
+    navigator.clipboard.writeText(text).then(() => {
+      btn.textContent = 'Copied';
+      btn.classList.add('copied');
+      setTimeout(() => { btn.textContent = 'Copy'; btn.classList.remove('copied'); }, 1600);
+    });
+  });
+});
+</script>
+</body>
+</html>

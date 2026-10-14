@@ -1,0 +1,13 @@
+target/
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+*.class
+.DS_Store
+
+# Each teammate keeps their own local copy of this (own MySQL password) —
+# db.properties.example is the committed template.
+src/main/resources/db.properties

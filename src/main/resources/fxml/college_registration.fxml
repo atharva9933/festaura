@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="16" styleClass="page-root"
+      xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.festaura.controller.CollegeRegistrationController">
+    <padding>
+        <Insets top="40" right="60" bottom="40" left="60"/>
+    </padding>
+
+    <Label styleClass="page-title" text="Register a New College"/>
+
+    <GridPane hgap="12" vgap="12">
+        <Label text="College Name" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <TextField fx:id="nameField" GridPane.rowIndex="0" GridPane.columnIndex="1" prefWidth="320"/>
+
+        <Label text="City" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <TextField fx:id="cityField" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+        <Label text="Affiliation" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+        <TextField fx:id="affiliationField" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+        <Label text="Coordinator Contact" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+        <TextField fx:id="contactField" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+        <Label text="Max Participants / Event" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+        <TextField fx:id="maxParticipantsField" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+    </GridPane>
+
+    <Label fx:id="statusLabel" styleClass="error-label"/>
+
+    <HBox spacing="12">
+        <Button styleClass="primary-button" text="Save College" onAction="#handleSave"/>
+        <Button styleClass="secondary-button" text="Cancel" onAction="#handleCancel"/>
+    </HBox>
+</VBox>
