@@ -31,6 +31,7 @@ public class EmailService {
     public static final String TRIGGER_REGISTRATION = "REGISTRATION_CONFIRMED";
     public static final String TRIGGER_STATUS = "EVENT_STATUS_CHANGED";
     public static final String TRIGGER_ENTRY_PASS = "ENTRY_PASS";
+    public static final String TRIGGER_ID_CARD = "ID_CARD";
 
     public record Attachment(String filename, String mimeType, byte[] data) {
     }
@@ -183,6 +184,14 @@ public class EmailService {
                 + "Team FestAura";
         return send(new MailMessage(participant.getEmail(), "Your FestAura entry pass", body,
                 List.of(new Attachment("festaura-pass.png", "image/png", qrPng))), TRIGGER_ENTRY_PASS);
+    }
+
+    public boolean sendIdCard(User participant, byte[] pdf) {
+        String body = "Hi " + participant.getFullName() + ",\n\n"
+                + "Your FestAura ID card is attached. Keep it handy together with your QR pass.\n\n"
+                + "Team FestAura";
+        return send(new MailMessage(participant.getEmail(), "Your FestAura ID card", body,
+                List.of(new Attachment("festaura-id-card.pdf", "application/pdf", pdf))), TRIGGER_ID_CARD);
     }
 
     private static String when(Event e) {

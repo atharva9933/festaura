@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="12" styleClass="page-root" prefWidth="1000" prefHeight="700"
+      xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.festaura.controller.FaceGateController">
+    <padding>
+        <Insets top="24" right="40" bottom="24" left="40"/>
+    </padding>
+
+    <HBox styleClass="top-bar" spacing="12">
+        <Label styleClass="page-title" text="Face Recognition Gate"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button styleClass="secondary-button" text="Back" onAction="#handleBack"/>
+    </HBox>
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="Event"/>
+        <ComboBox fx:id="eventCombo" prefWidth="260"/>
+        <Button fx:id="cameraButton" styleClass="primary-button" text="Start camera" onAction="#handleCamera"/>
+        <Label fx:id="galleryLabel" styleClass="muted"/>
+    </HBox>
+
+    <HBox spacing="20">
+        <ImageView fx:id="cameraView" fitWidth="480" fitHeight="360" preserveRatio="true" style="-fx-background-color: #111;"/>
+        <VBox spacing="10" HBox.hgrow="ALWAYS">
+            <Label fx:id="resultLabel" styleClass="gate-denied" wrapText="true" maxWidth="Infinity" text="Pick an event and start the camera."/>
+            <Label styleClass="section-title" text="Recent entries"/>
+            <TableView fx:id="logTable" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="timeColumn" text="Time" prefWidth="80"/>
+                    <TableColumn fx:id="nameColumn" text="Participant" prefWidth="150"/>
+                    <TableColumn fx:id="resultColumn" text="Result" prefWidth="80"/>
+                    <TableColumn fx:id="reasonColumn" text="Reason" prefWidth="200"/>
+                </columns>
+            </TableView>
+        </VBox>
+    </HBox>
+</VBox>

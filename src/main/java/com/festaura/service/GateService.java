@@ -16,6 +16,7 @@ import java.util.List;
 public class GateService {
 
     public static final String METHOD_QR = "QR";
+    public static final String METHOD_FACE = "FACE";
 
     public record ScanResult(boolean granted, String message, String participantName) {
     }
@@ -45,9 +46,7 @@ public class GateService {
     }
 
     public ScanResult scan(User volunteer, int eventId, String payload) {
-        if (volunteer == null || (volunteer.getRole() != Role.VOLUNTEER && volunteer.getRole() != Role.SUPER_ADMIN)) {
-            throw new ValidationException("Only volunteers can scan entry passes.");
-        }
+        requireGateStaff(volunteer);
         QrPassService.Pass pass = qr.verify(payload);
         if (pass == null) {
             return new ScanResult(false, "Invalid pass. Not a FestAura QR code, or it was tampered with.", null);
@@ -56,32 +55,51 @@ public class GateService {
         if (participant == null || participant.getRole() != Role.PARTICIPANT) {
             return new ScanResult(false, "Pass belongs to no known participant.", null);
         }
-        String name = participant.getFullName();
+        return admit(volunteer, eventId, participant, METHOD_QR);
+    }
+
+    /** Entry for a participant already identified by the face matcher; same rules as a QR scan. */
+    public ScanResult admitByFace(User volunteer, int eventId, int participantUserId) {
+        requireGateStaff(volunteer);
+        User participant = userDAO.findById(participantUserId);
+        if (participant == null || participant.getRole() != Role.PARTICIPANT) {
+            return new ScanResult(false, "Face belongs to no known participant.", null);
+        }
+        return admit(volunteer, eventId, participant, METHOD_FACE);
+    }
+
+    private ScanResult admit(User volunteer, int eventId, User participant, String method) {
         Event event = eventDAO.findById(eventId);
         if (event == null) {
             throw new ValidationException("Choose the event this gate is for.");
         }
         Integer volunteerId = volunteer.getUserId();
-
         if (!isGateOpen(event.getStatus())) {
-            return denied(participant, eventId, volunteerId,
+            return denied(participant, eventId, volunteerId, method,
                     "Entry is not open for " + event.getName() + " (" + event.getStatus().getLabel() + ").");
         }
         if (!Registration.REGISTERED.equals(registrationDAO.findStatus(eventId, participant.getUserId()))) {
-            return denied(participant, eventId, volunteerId, "Not registered for " + event.getName() + ".");
+            return denied(participant, eventId, volunteerId, method, "Not registered for " + event.getName() + ".");
         }
-        if (!entryLogDAO.logGrantedIfFirst(participant.getUserId(), eventId, METHOD_QR, volunteerId)) {
-            return denied(participant, eventId, volunteerId, "Already checked in for " + event.getName() + ".");
+        if (!entryLogDAO.logGrantedIfFirst(participant.getUserId(), eventId, method, volunteerId)) {
+            return denied(participant, eventId, volunteerId, method, "Already checked in for " + event.getName() + ".");
         }
+        String name = participant.getFullName();
         return new ScanResult(true, "Welcome, " + name + "! Entry granted for " + event.getName() + ".", name);
+    }
+
+    private static void requireGateStaff(User volunteer) {
+        if (volunteer == null || (volunteer.getRole() != Role.VOLUNTEER && volunteer.getRole() != Role.SUPER_ADMIN)) {
+            throw new ValidationException("Only volunteers can admit participants at the gate.");
+        }
     }
 
     public List<EntryLogDAO.Row> recent(int eventId) {
         return entryLogDAO.recentByEvent(eventId, 15);
     }
 
-    private ScanResult denied(User participant, int eventId, Integer volunteerId, String reason) {
-        entryLogDAO.logDenied(participant.getUserId(), eventId, METHOD_QR, volunteerId, reason);
+    private ScanResult denied(User participant, int eventId, Integer volunteerId, String method, String reason) {
+        entryLogDAO.logDenied(participant.getUserId(), eventId, method, volunteerId, reason);
         return new ScanResult(false, reason, participant.getFullName());
     }
 }

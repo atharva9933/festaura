@@ -30,6 +30,7 @@ public class RoleDashboardController {
     @FXML private Label subtitleLabel;
     @FXML private Label messageLabel;
     @FXML private javafx.scene.control.Button gateButton;
+    @FXML private javafx.scene.control.Button faceGateButton;
     @FXML private Label stat1Label;
     @FXML private Label stat1Caption;
     @FXML private Label stat2Label;
@@ -69,6 +70,8 @@ public class RoleDashboardController {
         boolean volunteer = role == Role.VOLUNTEER;
         gateButton.setVisible(volunteer);
         gateButton.setManaged(volunteer);
+        faceGateButton.setVisible(volunteer);
+        faceGateButton.setManaged(volunteer);
         eventTable.setVisible(!sponsor);
         eventTable.setManaged(!sponsor);
         categoryTable.setVisible(sponsor);
@@ -91,6 +94,11 @@ public class RoleDashboardController {
             stat1Label.setText(String.valueOf(sponsor ? data.summary().participants() : data.events().size()));
             stat2Label.setText(String.valueOf(data.summary().registrations()));
         }, ex -> messageLabel.setText("Could not load dashboard: " + FxAsync.message(ex)));
+    }
+
+    @FXML
+    private void handleFaceGate() {
+        SceneManager.switchScene("/fxml/face_gate.fxml", "FestAura \u2014 Face Gate");
     }
 
     @FXML

@@ -53,6 +53,11 @@ public class ParticipantDashboardController {
     }
 
     @FXML
+    private void handlePhoto() {
+        SceneManager.switchScene("/fxml/photo_upload.fxml", "FestAura \u2014 My Photo");
+    }
+
+    @FXML
     private void handleQrPass() {
         SceneManager.switchScene("/fxml/qr_pass.fxml", "FestAura — My QR Pass");
     }

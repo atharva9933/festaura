@@ -55,14 +55,17 @@ class GateServiceTest {
     static class FakeEntryLogDAO extends EntryLogDAO {
         final Set<String> granted = new HashSet<>();
         final List<String> denied = new ArrayList<>();
+        final List<String> methods = new ArrayList<>();
 
         @Override
         public boolean logGrantedIfFirst(int userId, int eventId, String method, Integer volunteerId) {
+            methods.add("granted:" + method);
             return granted.add(eventId + ":" + userId);
         }
 
         @Override
         public void logDenied(int userId, int eventId, String method, Integer volunteerId, String reason) {
+            methods.add("denied:" + method);
             denied.add(userId + ":" + reason);
         }
     }
@@ -156,5 +159,35 @@ class GateServiceTest {
         assertThrows(ValidationException.class, () -> gate.scan(null, 9, pass));
         assertThrows(ValidationException.class, () -> gate.scan(volunteer, 404, pass));
         assertTrue(gate.scan(user(1000, Role.SUPER_ADMIN, "Root"), 9, pass).granted());
+    }
+
+    @Test
+    void faceEntryUsesSameRulesAndLogsFaceMethod() {
+        assertTrue(gate.admitByFace(volunteer, 9, 1).granted());
+        assertEquals(List.of("granted:FACE"), logs.methods);
+
+        GateService.ScanResult again = gate.admitByFace(volunteer, 9, 1);
+        assertFalse(again.granted());
+        assertTrue(again.message().startsWith("Already checked in"));
+        assertEquals("denied:FACE", logs.methods.get(logs.methods.size() - 1));
+    }
+
+    @Test
+    void faceEntryAlsoBlockedWhenNotRegisteredOrGateClosed() {
+        regs.registered.clear();
+        assertFalse(gate.admitByFace(volunteer, 9, 1).granted());
+        regs.registered.add("9:1");
+        events.event.setStatus(EventStatus.REG_OPEN);
+        assertFalse(gate.admitByFace(volunteer, 9, 1).granted());
+        assertEquals(0, logs.granted.size());
+    }
+
+    @Test
+    void faceEntryRejectsStaffAndUnknownUsers() {
+        assertThrows(ValidationException.class, () -> gate.admitByFace(asha, 9, 1));
+        assertFalse(gate.admitByFace(volunteer, 9, 4040).granted());
+        User admin = user(5, Role.SUPER_ADMIN, "Root");
+        users.users.add(admin);
+        assertFalse(gate.admitByFace(volunteer, 9, 5).granted());
     }
 }
