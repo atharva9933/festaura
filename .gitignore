@@ -17,3 +17,4 @@ src/main/resources/email.properties
 
 # Personal face photos for the accuracy test: never commit
 src/test/resources/faces/
+img.png

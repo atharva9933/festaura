@@ -36,7 +36,7 @@
     <Label fx:id="statusLabel" styleClass="error-label"/>
 
     <HBox spacing="12">
-        <Button styleClass="primary-button" text="Save College" onAction="#handleSave"/>
+        <Button fx:id="saveButton" styleClass="primary-button" text="Save College" onAction="#handleSave"/>
         <Button styleClass="secondary-button" text="Cancel" onAction="#handleCancel"/>
     </HBox>
 </VBox>
