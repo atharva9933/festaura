@@ -1,14 +1,15 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>FestAura</title>
+  <link rel="icon" href="logo-mark.png" type="image/png">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header>
-    <h1>FestAura</h1>
+    <h1><img id="brand-logo" src="logo-mark.png" alt="" width="34" height="34"> FestAura</h1>
     <nav id="nav">
       <button data-view="events" class="active">Events</button>
       <button data-view="leaderboard">Leaderboard</button>
@@ -79,7 +80,20 @@
     </form>
   </dialog>
 
+  <!-- Shown for about two seconds after a successful sign-in -->
+  <div id="welcome" aria-live="polite" hidden>
+    <div class="welcome-stage">
+      <div class="ring"></div>
+      <div class="ring r2"></div>
+      <img id="welcome-logo" src="logo-mark.png" alt="FestAura">
+      <div id="sparks"></div>
+      <p id="welcome-text"></p>
+      <p class="brand-sub">Smart Campus Event Experience Platform</p>
+    </div>
+  </div>
+
   <script src="config.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
+

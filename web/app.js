@@ -194,6 +194,49 @@ async function loadAnalytics() {
   } catch (e) { say(e.message, "error"); }
 }
 
+// ---------- sign-in animation: the logo pops in with rings and sparks ----------
+
+const WELCOME_MS = 2300;
+const SPARK_COLOURS = ["#f7941d", "#f59f2e", "#e77223", "#5aa0ff", "#1f6fd0", "#ffffff"];
+let welcomeTimer = null;
+
+function playWelcome(name) {
+  const overlay = $("welcome");
+  const logo = window.FESTAURA_LOGO;
+  if (logo) { $("welcome-logo").src = logo; $("brand-logo").src = logo; }
+
+  const text = $("welcome-text");
+  text.replaceChildren(document.createTextNode("Welcome, "), el("strong", {}, name || "friend"));
+
+  // restart the CSS animations every time by re-creating the animated nodes
+  const sparks = $("sparks");
+  sparks.replaceChildren();
+  const count = 16;
+  for (let i = 0; i < count; i++) {
+    const angle = (i / count) * Math.PI * 2 + Math.random() * 0.3;
+    const dist = 110 + Math.random() * 90;
+    const s = el("span");
+    s.style.setProperty("--dx", Math.round(Math.cos(angle) * dist) + "px");
+    s.style.setProperty("--dy", Math.round(Math.sin(angle) * dist) + "px");
+    s.style.setProperty("--d", (Math.random() * 0.25).toFixed(2) + "s");
+    s.style.setProperty("--c", SPARK_COLOURS[i % SPARK_COLOURS.length]);
+    sparks.append(s);
+  }
+  const fresh = overlay.cloneNode(true);       // a clone restarts every animation inside it
+  overlay.replaceWith(fresh);
+
+  clearTimeout(welcomeTimer);
+  fresh.classList.remove("leaving");
+  fresh.hidden = false;
+  const close = () => {
+    clearTimeout(welcomeTimer);
+    fresh.classList.add("leaving");
+    setTimeout(() => { fresh.hidden = true; fresh.classList.remove("leaving"); }, 450);
+  };
+  fresh.addEventListener("click", close);       // tap anywhere to skip
+  welcomeTimer = setTimeout(close, WELCOME_MS);
+}
+
 // ---------- sign in ----------
 
 $("login-btn").addEventListener("click", () => { $("login-error").textContent = ""; $("login-dialog").showModal(); });
@@ -209,6 +252,7 @@ $("login-form").addEventListener("submit", async (ev) => {
     $("login-dialog").close();
     renderAccount();
     show("events");
+    playWelcome(me.name);
   } catch (e) { $("login-error").textContent = e.message; }
 });
 
