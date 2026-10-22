@@ -82,7 +82,7 @@ Files the app writes on your machine live in `%USERPROFILE%\.festaura\` (QR secr
 
 ## Testing
 
-- `mvn -q test` runs about 185 tests: services with fake DAOs, the ML models on synthetic data, PDF rendering, FXML id/handler wiring, and the live-database flows.
+- `mvn -q test` runs about 200 tests: services with fake DAOs, the ML models on synthetic data, PDF rendering, FXML id/handler wiring, and the live-database flows.
 - `docs/MANUAL_TEST_CHECKLIST.md` lists what needs a screen, a webcam or a real mailbox.
 - `docs/DEMO_SCRIPT.md` is a 12-minute walkthrough for the viva.
 
@@ -94,3 +94,34 @@ Files the app writes on your machine live in `%USERPROFILE%\.festaura\` (QR secr
   Fix with `UPDATE festaura_db.users SET password_hash = REPLACE(password_hash, '$2b$', '$2a$');`
 - **Mind or Pulse screens are empty**: load `seed_demo.sql` first; for the Mind screens press **Retrain models** once.
 - **Emails are not sent**: check `email.properties`; Settings > "Send a test email" shows the status without revealing credentials.
+
+## Web version (Phase 11, optional)
+
+A REST API over the same service layer, plus a plain HTML/JS site in `web/`. The desktop app is unchanged and does not need either.
+
+**API** (`com.festaura.api`, built on the JDK's HttpServer, no extra dependency):
+
+```
+mvn -q clean package -DskipTests
+run-api.bat          (or ./run-api.sh)        -> http://127.0.0.1:8080/api
+```
+
+| Setting (environment variable) | Default | Meaning |
+|---|---|---|
+| `FESTAURA_API_HOST` | `127.0.0.1` | Only this machine can connect. Use `0.0.0.0` deliberately, and put HTTPS in front of it. |
+| `FESTAURA_API_PORT` | `8080` | Port |
+| `FESTAURA_ALLOWED_ORIGIN` | `*` | Browser origin allowed by CORS, e.g. `https://you.github.io` |
+
+Endpoints: `GET /api/health`, `POST /api/login`, `POST /api/logout`, `GET /api/events`, `GET /api/events/{id}`,
+`POST|DELETE /api/events/{id}/register`, `GET /api/me`, `GET /api/me/registrations`, `GET /api/me/recommendations`,
+`GET /api/leaderboard`, `GET /api/analytics` (Super Admin / Event Manager), `GET /api/certificates/{id}`.
+Sign in returns a random bearer token (8 hours, kept in memory, lost on restart); five wrong passwords for one email lock it for 5 minutes.
+The API reuses the services, so every rule (seat limits, per-college limits, role checks) is the same as in the desktop app.
+
+**Site** (`web/`): events with search and registration, participant recommendations, the public leaderboard, certificate check and an analytics view.
+Edit `web/config.js` so `FESTAURA_API` points at your API. To try it locally, serve the folder with the JDK:
+`jwebserver -d web -p 8000`, then open http://localhost:8000.
+`.github/workflows/pages.yml` publishes `web/` to GitHub Pages when you push to `master` (enable Pages with source "GitHub Actions" in the repository settings).
+
+GitHub Pages only hosts static files. The API and MySQL must run on your own machine or server, reachable over HTTPS from the visitor's browser
+(browsers block an https page from calling a plain-http API, except on localhost). Do not expose the API publicly with the demo accounts loaded.

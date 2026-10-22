@@ -3,7 +3,7 @@
 Everything here needs a screen, a webcam or a real mailbox, so it cannot be run by `mvn test`.
 Tick each box when the **Expected** result happens. Write what you actually saw next to any item that fails.
 
-Automated coverage already in place: about 185 JUnit tests (services, matching maths, PDF, OpenCV models on face-free images,
+Automated coverage already in place: about 200 JUnit tests (services, matching maths, PDF, OpenCV models on face-free images,
 FXML id/handler wiring) and live-database tests for the schema and the whole fest flow (`mvn -q test`).
 
 ## 0. Setup
@@ -276,3 +276,15 @@ DELETE FROM colleges WHERE college_name = 'College A';
 Fest Creation Wizard (screen 3), drag-and-drop in the Schedule Builder (events are moved with the venue/date/time form instead),
 the scrolling "live check-in" ticker and pie chart on the Pulse dashboard, an in-app payment flow with "payment received" emails
 (payments exist only as seeded data), participation certificates for non-winners, and the optional Phase 11 web version.
+
+## Web version (Phase 11, optional)
+
+Chrome could not be driven during development, so the site in `web/` has not been checked in a browser by the developer. Please do:
+
+- [ ] `run-api.bat`, then in another terminal `jwebserver -d web -p 8000`, open http://localhost:8000.
+  **Expected:** event cards appear (search and category filter work); no red banner; the browser console has no errors.
+- [ ] **Leaderboard** tab shows ranks and points. **Verify certificate** with a real ID shows the holder; a made-up ID shows an error in red.
+- [ ] **Sign in** as `participant001@demo.festaura.com` / `Admin@123`. **Expected:** the header shows the name, a **My fest** tab appears with recommendations and registrations.
+  On an event that is Registration Open the **Register** button works, then turns into **Cancel registration**.
+- [ ] Sign in as the admin. **Expected:** an **Analytics** tab with count cards, a bar-style trend and the fullest events; no Register buttons.
+- [ ] Sign out, then close the API and reload. **Expected:** a clear "Cannot reach the FestAura server" message, not a blank page.

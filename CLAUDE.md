@@ -15,7 +15,7 @@ Maven is not on PATH on the dev machine; any Maven 3.9 install works (`mvn -q cl
 Java 21, JavaFX 21 (FXML + CSS), Maven, MySQL 8.4 via plain JDBC (mysql-connector-j),
 jBCrypt, ZXing 3.5, OpenCV 4.9 (org.openpnp, bundles natives), Sarxos webcam-capture,
 Weka 3.8, JFreeChart 1.5, iText 8 (kernel/layout/io), jakarta.mail, JUnit 5.
-No Spring Boot, no web frontend. Do not add them.
+No Spring Boot. Phase 11 added a small REST API (`api/`, JDK HttpServer, no new dependency) and a static site in `web/`; keep it that way.
 
 ## Real layout (src/main/java/com/festaura/)
 - `App.java`        JavaFX entry point

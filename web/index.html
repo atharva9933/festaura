@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FestAura</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>FestAura</h1>
+    <nav id="nav">
+      <button data-view="events" class="active">Events</button>
+      <button data-view="leaderboard">Leaderboard</button>
+      <button data-view="verify">Verify certificate</button>
+      <button data-view="me" id="nav-me" hidden>My fest</button>
+      <button data-view="analytics" id="nav-analytics" hidden>Analytics</button>
+    </nav>
+    <div id="account">
+      <span id="who"></span>
+      <button id="login-btn">Sign in</button>
+      <button id="logout-btn" hidden>Sign out</button>
+    </div>
+  </header>
+
+  <p id="banner" role="status" hidden></p>
+
+  <main>
+    <section id="view-events">
+      <div class="toolbar">
+        <input id="search" type="search" placeholder="Search events" aria-label="Search events">
+        <select id="category" aria-label="Category"><option value="">All categories</option></select>
+      </div>
+      <div id="event-list" class="cards"></div>
+    </section>
+
+    <section id="view-leaderboard" hidden>
+      <h2>College leaderboard</h2>
+      <p class="muted">Points: 1st = 10, 2nd = 6, 3rd = 3, plus 1 per event attended.</p>
+      <table id="leaderboard"><thead><tr><th>#</th><th>College</th><th>Points</th><th>1st/2nd/3rd</th><th>Attended</th></tr></thead><tbody></tbody></table>
+    </section>
+
+    <section id="view-verify" hidden>
+      <h2>Verify a certificate</h2>
+      <form id="verify-form" class="inline">
+        <input id="cert-code" placeholder="FA-CERT-2026-XXXXXXXX" required maxlength="60" aria-label="Certificate ID">
+        <button type="submit">Verify</button>
+      </form>
+      <p id="verify-result"></p>
+    </section>
+
+    <section id="view-me" hidden>
+      <h2>Recommended for you</h2>
+      <div id="recommendations" class="cards"></div>
+      <h2>My registrations</h2>
+      <table id="registrations"><thead><tr><th>Event</th><th>Category</th><th>Date</th><th>Venue</th><th>Status</th></tr></thead><tbody></tbody></table>
+    </section>
+
+    <section id="view-analytics" hidden>
+      <h2>Live analytics</h2>
+      <div id="stat-cards" class="cards small"></div>
+      <h3>Registrations per day</h3>
+      <div id="trend" class="bars"></div>
+      <h3>Fullest events</h3>
+      <table id="fill"><thead><tr><th>Event</th><th>Registered</th><th>Capacity</th></tr></thead><tbody></tbody></table>
+    </section>
+  </main>
+
+  <dialog id="login-dialog">
+    <form id="login-form" method="dialog">
+      <h2>Sign in</h2>
+      <label>Email <input id="email" type="email" required autocomplete="username"></label>
+      <label>Password <input id="password" type="password" required autocomplete="current-password"></label>
+      <p id="login-error" class="error" role="alert"></p>
+      <div class="inline">
+        <button type="submit">Sign in</button>
+        <button type="button" id="login-cancel" class="secondary">Cancel</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
