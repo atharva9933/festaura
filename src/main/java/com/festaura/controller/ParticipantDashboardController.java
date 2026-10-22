@@ -1,6 +1,7 @@
 package com.festaura.controller;
 
 import com.festaura.model.Registration;
+import com.festaura.service.MindService;
 import com.festaura.service.RegistrationService;
 import com.festaura.util.FxAsync;
 import com.festaura.util.Navigation;
@@ -9,11 +10,12 @@ import com.festaura.util.Session;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 
-/** Screen 7: Participant Dashboard (my registrations; recommendations arrive with the Mind layer). */
+/** Screen 7: Participant Dashboard (my registrations and "Recommended for You"). */
 public class ParticipantDashboardController {
 
     @FXML private Label welcomeLabel;
@@ -27,7 +29,14 @@ public class ParticipantDashboardController {
     @FXML private TableColumn<Registration, String> eventStatusColumn;
     @FXML private TableColumn<Registration, String> myStatusColumn;
 
+    @FXML private TableView<MindService.Recommendation> recommendationTable;
+    @FXML private TableColumn<MindService.Recommendation, String> recEventColumn;
+    @FXML private TableColumn<MindService.Recommendation, String> recCategoryColumn;
+    @FXML private TableColumn<MindService.Recommendation, String> recMatchColumn;
+    @FXML private Button viewRecButton;
+
     private final RegistrationService registrationService = new RegistrationService();
+    private final MindService mindService = new MindService();
 
     @FXML
     private void initialize() {
@@ -41,10 +50,29 @@ public class ParticipantDashboardController {
         myStatusColumn.setCellValueFactory(c -> new SimpleStringProperty(
                 c.getValue().isActive() ? "Registered" : "Cancelled"));
 
+        recEventColumn.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().eventName()));
+        recCategoryColumn.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().category()));
+        recMatchColumn.setCellValueFactory(c -> new SimpleStringProperty(
+                Math.round(c.getValue().score() * 100) + "%"));
+        recommendationTable.setPlaceholder(new Label("No open events to recommend right now."));
+        viewRecButton.disableProperty().bind(recommendationTable.getSelectionModel().selectedItemProperty().isNull());
+        FxAsync.run(() -> mindService.recommendFor(Session.getCurrentUser()),
+                recs -> recommendationTable.setItems(FXCollections.observableArrayList(recs)),
+                ex -> recommendationTable.setPlaceholder(new Label("Recommendations unavailable: " + FxAsync.message(ex))));
+
         FxAsync.run(() -> registrationService.forParticipant(Session.getCurrentUser()), list -> {
             registrationTable.setItems(FXCollections.observableArrayList(list));
             countLabel.setText(String.valueOf(list.stream().filter(Registration::isActive).count()));
         }, ex -> messageLabel.setText("Could not load registrations: " + FxAsync.message(ex)));
+    }
+
+    @FXML
+    private void handleViewRecommended() {
+        MindService.Recommendation rec = recommendationTable.getSelectionModel().getSelectedItem();
+        if (rec == null) return;
+        EventDetailController detail = SceneManager.switchSceneWithController(
+                "/fxml/event_detail.fxml", "FestAura — " + rec.eventName());
+        detail.setEvent(rec.eventId());
     }
 
     @FXML

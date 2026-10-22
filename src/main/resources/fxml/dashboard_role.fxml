@@ -37,6 +37,12 @@
         </VBox>
     </HBox>
 
+    <VBox fx:id="roiBox" spacing="4" styleClass="stat-card" alignment="CENTER_LEFT">
+        <Label styleClass="section-title" text="Sponsor ROI estimate"/>
+        <Label fx:id="roiHeadline" styleClass="page-title" wrapText="true"/>
+        <Label fx:id="roiDetail" styleClass="muted" wrapText="true"/>
+    </VBox>
+
     <Label fx:id="messageLabel" styleClass="error-label"/>
 
     <TableView fx:id="eventTable" VBox.vgrow="ALWAYS">

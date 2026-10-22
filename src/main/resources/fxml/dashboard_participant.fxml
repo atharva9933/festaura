@@ -8,7 +8,7 @@
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox spacing="18" styleClass="page-root" prefWidth="900" prefHeight="600"
+<VBox spacing="18" styleClass="page-root" prefWidth="900" prefHeight="720"
       xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml"
       fx:controller="com.festaura.controller.ParticipantDashboardController">
     <padding>
@@ -29,6 +29,18 @@
         <Button styleClass="primary-button" text="Browse Events" onAction="#handleBrowse"/>
         <Button styleClass="primary-button" text="My QR Pass" onAction="#handleQrPass"/>
         <Button styleClass="primary-button" text="My Photo &amp; ID Card" onAction="#handlePhoto"/>
+    </HBox>
+
+    <Label styleClass="section-title" text="Recommended for You"/>
+    <HBox spacing="12" alignment="CENTER_LEFT">
+        <TableView fx:id="recommendationTable" prefHeight="150" HBox.hgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="recEventColumn" text="Event" prefWidth="300"/>
+                <TableColumn fx:id="recCategoryColumn" text="Category" prefWidth="140"/>
+                <TableColumn fx:id="recMatchColumn" text="Match" prefWidth="100"/>
+            </columns>
+        </TableView>
+        <Button fx:id="viewRecButton" styleClass="primary-button" text="View event" onAction="#handleViewRecommended"/>
     </HBox>
 
     <Label styleClass="section-title" text="My Registrations"/>

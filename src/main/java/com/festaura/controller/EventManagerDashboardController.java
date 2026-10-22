@@ -123,6 +123,11 @@ public class EventManagerDashboardController {
     }
 
     @FXML
+    private void handleInsights() {
+        SceneManager.switchScene("/fxml/mind_insights.fxml", "FestAura — Mind Insights");
+    }
+
+    @FXML
     private void handleBack() {
         if (Session.getCurrentUser().getRole() == com.festaura.model.Role.SUPER_ADMIN) {
             Navigation.goHome();

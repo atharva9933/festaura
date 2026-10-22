@@ -6,7 +6,9 @@ import com.festaura.model.EventStatus;
 import com.festaura.model.Role;
 import com.festaura.model.User;
 import com.festaura.service.DashboardService;
+import com.festaura.ml.FootfallEstimator;
 import com.festaura.service.EventService;
+import com.festaura.service.MindService;
 import com.festaura.util.FxAsync;
 import com.festaura.util.Navigation;
 import com.festaura.util.SceneManager;
@@ -45,6 +47,11 @@ public class RoleDashboardController {
     @FXML private TableColumn<StatsDAO.CategoryStat, String> categoryEventsColumn;
     @FXML private TableColumn<StatsDAO.CategoryStat, String> categoryRegsColumn;
 
+    @FXML private javafx.scene.layout.VBox roiBox;
+    @FXML private Label roiHeadline;
+    @FXML private Label roiDetail;
+
+    private final MindService mindService = new MindService();
     private final EventService eventService = new EventService();
     private final DashboardService dashboardService = new DashboardService();
 
@@ -76,6 +83,20 @@ public class RoleDashboardController {
         eventTable.setManaged(!sponsor);
         categoryTable.setVisible(sponsor);
         categoryTable.setManaged(sponsor);
+        roiBox.setVisible(sponsor);
+        roiBox.setManaged(sponsor);
+        if (sponsor) {
+            roiHeadline.setText("Estimating...");
+            FxAsync.run(mindService::sponsorEstimate, est -> {
+                var f = est.footfall();
+                roiHeadline.setText("Your brand will be seen by ~" + Math.round(f.expected())
+                        + " attendees from " + est.colleges() + " colleges");
+                roiDetail.setText("Expected footfall " + f.low() + "–" + f.high() + " (" + f.confidencePct()
+                        + "% confidence) out of " + f.participants() + " registered participants. Estimated social reach ~"
+                        + f.socialReach() + " (assumes each attendee tells " + (int) FootfallEstimator.REACH_MULTIPLIER
+                        + " others).");
+            }, ex -> roiHeadline.setText("Estimate unavailable: " + FxAsync.message(ex)));
+        }
         subtitleLabel.setText(switch (role) {
             case JUDGE -> "Events open for judging (ongoing or recently completed)";
             case VOLUNTEER -> "Events happening at the fest";
