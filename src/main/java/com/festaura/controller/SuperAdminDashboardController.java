@@ -74,6 +74,11 @@ public class SuperAdminDashboardController {
     }
 
     @FXML
+    private void handleResults() {
+        SceneManager.switchScene("/fxml/result_entry.fxml", "FestAura — Results");
+    }
+
+    @FXML
     private void handlePulse() {
         SceneManager.switchScene("/fxml/pulse_dashboard.fxml", "FestAura — Pulse Analytics");
     }

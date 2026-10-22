@@ -40,6 +40,7 @@ public class EventCatalogController {
     @FXML private TableColumn<Event, String> statusColumn;
 
     private final EventService eventService = new EventService();
+    private final com.festaura.service.SchedulePdfService schedulePdfService = new com.festaura.service.SchedulePdfService();
     private List<Event> all = List.of();
 
     private record Data(List<Event> events, List<EventCategory> categories) {
@@ -107,6 +108,19 @@ public class EventCatalogController {
             return;
         }
         openDetail(ev);
+    }
+
+    @FXML
+    private void handleSchedulePdf() {
+        messageLabel.setText("Building the schedule...");
+        FxAsync.run(schedulePdfService::generate, file -> {
+            messageLabel.setText("Schedule saved to " + file);
+            try {
+                if (java.awt.Desktop.isDesktopSupported()) java.awt.Desktop.getDesktop().open(file.toFile());
+            } catch (Exception | Error e) {
+                // saving worked; opening the viewer is a courtesy
+            }
+        }, ex -> messageLabel.setText("Could not build the schedule: " + FxAsync.message(ex)));
     }
 
     private void openDetail(Event ev) {

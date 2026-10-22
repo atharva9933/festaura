@@ -43,6 +43,11 @@ public class LoginController {
     }
 
     @FXML
+    private void handleVerifyCertificate() {
+        SceneManager.switchScene("/fxml/verify_certificate.fxml", "FestAura — Verify Certificate");
+    }
+
+    @FXML
     private void handleLeaderboard() {
         SceneManager.switchScene("/fxml/leaderboard.fxml", "FestAura — Leaderboard");
     }

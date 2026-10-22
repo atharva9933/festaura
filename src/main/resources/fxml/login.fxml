@@ -23,6 +23,7 @@
     <Button styleClass="link-button" text="New participant? Register here" onAction="#handleSignUp"/>
 
     <Button styleClass="link-button" text="View the college leaderboard" onAction="#handleLeaderboard"/>
+    <Button styleClass="link-button" text="Verify a certificate" onAction="#handleVerifyCertificate"/>
 
     <Label fx:id="errorLabel" styleClass="error-label-light"/>
 </VBox>

@@ -32,6 +32,7 @@
         <Label text="Status"/>
         <ComboBox fx:id="statusCombo" prefWidth="170"/>
         <Button styleClass="primary-button" text="View / Register" onAction="#handleOpen"/>
+        <Button styleClass="secondary-button" text="Schedule PDF" onAction="#handleSchedulePdf"/>
     </HBox>
 
     <Label fx:id="messageLabel" styleClass="error-label"/>

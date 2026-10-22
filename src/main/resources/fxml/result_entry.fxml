@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="14" styleClass="page-root" prefWidth="960" prefHeight="680"
+      xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.festaura.controller.ResultEntryController">
+    <padding>
+        <Insets top="30" right="40" bottom="30" left="40"/>
+    </padding>
+
+    <HBox styleClass="top-bar" spacing="12" alignment="CENTER_LEFT">
+        <Label styleClass="page-title" text="Results and Scoring"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button styleClass="secondary-button" text="Back" onAction="#handleBack"/>
+    </HBox>
+
+    <HBox spacing="12" alignment="CENTER_LEFT">
+        <ComboBox fx:id="eventCombo" prefWidth="340" promptText="Choose an event"/>
+        <Label fx:id="statusLabel" styleClass="muted"/>
+    </HBox>
+
+    <Label fx:id="messageLabel" styleClass="error-label" wrapText="true"/>
+
+    <TableView fx:id="table" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="participantColumn" text="Participant" prefWidth="260"/>
+            <TableColumn fx:id="collegeColumn" text="College" prefWidth="260"/>
+            <TableColumn fx:id="myScoreColumn" text="My score" prefWidth="110"/>
+            <TableColumn fx:id="averageColumn" text="Average" prefWidth="110"/>
+            <TableColumn fx:id="judgesColumn" text="Judges" prefWidth="90"/>
+        </columns>
+    </TableView>
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <TextField fx:id="scoreField" promptText="Score (0-100)" prefWidth="140" onAction="#handleSaveScore"/>
+        <TextField fx:id="remarksField" promptText="Remarks (optional)" prefWidth="300"/>
+        <Button fx:id="saveButton" styleClass="primary-button" text="Save score" onAction="#handleSaveScore"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button fx:id="declareButton" styleClass="primary-button" text="Declare results" onAction="#handleDeclare"/>
+    </HBox>
+</VBox>
