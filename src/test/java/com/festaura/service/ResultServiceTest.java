@@ -129,7 +129,9 @@ class ResultServiceTest {
         EmailService email = new EmailService(mails::add, new EmailLogDAO() {
             @Override public void insert(String r, String s, String t, boolean sent, String err) { }
         }, new RegistrationDAO());
-        return new ResultService(dao, events, new CertificateService(dao, new QrPassService("0123456789abcdef".getBytes(StandardCharsets.UTF_8)), dir), email);
+        return new ResultService(dao, events, new FestDAO() {
+            @Override public com.festaura.model.Fest findById(int festId) { return null; }
+        }, new CertificateService(dao, new QrPassService("0123456789abcdef".getBytes(StandardCharsets.UTF_8)), dir), email);
     }
 
     @Test

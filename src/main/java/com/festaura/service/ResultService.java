@@ -1,9 +1,11 @@
 package com.festaura.service;
 
 import com.festaura.dao.EventDAO;
+import com.festaura.dao.FestDAO;
 import com.festaura.dao.ResultDAO;
 import com.festaura.model.Event;
 import com.festaura.model.EventStatus;
+import com.festaura.model.Fest;
 import com.festaura.model.Role;
 import com.festaura.model.User;
 
@@ -26,6 +28,7 @@ public class ResultService {
 
     private final ResultDAO resultDAO;
     private final EventDAO eventDAO;
+    private final FestDAO festDAO;
     private final CertificateService certificates;
     private final EmailService email;
 
@@ -34,6 +37,12 @@ public class ResultService {
     }
 
     public ResultService(ResultDAO resultDAO, EventDAO eventDAO, CertificateService certificates, EmailService email) {
+        this(resultDAO, eventDAO, new FestDAO(), certificates, email);
+    }
+
+    public ResultService(ResultDAO resultDAO, EventDAO eventDAO, FestDAO festDAO, CertificateService certificates,
+                         EmailService email) {
+        this.festDAO = festDAO;
         this.resultDAO = resultDAO;
         this.eventDAO = eventDAO;
         this.certificates = certificates;
@@ -112,7 +121,7 @@ public class ResultService {
         List<ResultDAO.Winner> winners = resultDAO.declare(eventId, actor.getUserId(), positions);
         if (winners == null) throw new ValidationException("The event is no longer Ongoing. Refresh and try again.");
 
-        String fest = "FestAura";
+        String fest = festName(event.getFestId());
         int issued = 0;
         int mailed = 0;
         for (ResultDAO.Winner w : winners) {
@@ -125,6 +134,16 @@ public class ResultService {
             }
         }
         return new DeclareReport(winners, issued, mailed);
+    }
+
+    /** The fest's name for the certificate; the generic brand when it can't be read. */
+    protected String festName(int festId) {
+        try {
+            Fest fest = festDAO.findById(festId);
+            return fest == null || fest.getFestName() == null ? "FestAura" : fest.getFestName();
+        } catch (RuntimeException e) {
+            return "FestAura";
+        }
     }
 
     private Event requireEvent(int eventId) {

@@ -6,9 +6,10 @@ Multi-college fest management desktop app with three intelligence layers:
 - **Pulse** (JFreeChart + SQL): live analytics, leaderboard, heatmap
 
 ## Current state
-Phase 1 is done and working: MySQL schema (32 tables), bcrypt login, Super Admin dashboard,
-Register College screen. All later-phase dependencies are already in `pom.xml`; do not add
-new ones unless a phase truly needs it.
+Phases 1 to 10 are done (see `PHASES.md`): fest management, entry (QR + face), Mind (KNN/J48/K-Means), Pulse,
+results + certificates, team/schedule/volunteer/feedback/finance/settings modules, demo seed data.
+All dependencies are already in `pom.xml`; do not add new ones unless a phase truly needs it.
+Maven is not on PATH on the dev machine; any Maven 3.9 install works (`mvn -q clean package -DskipTests`).
 
 ## Stack (as actually installed in pom.xml)
 Java 21, JavaFX 21 (FXML + CSS), Maven, MySQL 8.4 via plain JDBC (mysql-connector-j),
@@ -18,13 +19,19 @@ No Spring Boot, no web frontend. Do not add them.
 
 ## Real layout (src/main/java/com/festaura/)
 - `App.java`        JavaFX entry point
-- `model/`          College, User, Event, Role, EventStatus, TeamType (add new models here)
-- `dao/`            CollegeDAO, UserDAO, EventDAO (all SQL lives here; name new ones `XxxDAO`)
-- `controller/`     FXML controllers (LoginController, CollegeRegistrationController, SuperAdminDashboardController)
-- `util/`           DBConnection, PasswordUtil, SceneManager, Session
-- NEW packages to create when a phase needs them: `service/` (business logic), `vision/` (OpenCV), `ml/` (Weka), `report/` (PDF, charts)
-Resources: `src/main/resources/{fxml/*.fxml, css/app.css, db.properties.example}`
-Database script: `database/schema.sql` (creates `festaura_db`, 32 tables incl. `fests`, seed data)
+- `model/`          College, User, Event, Role, EventStatus, TeamType, ... (add new models here)
+- `dao/`            one `XxxDAO` per area (all SQL lives here)
+- `service/`        business rules and validation; controllers call these (EventService, MindService, PulseService, ResultService, ...)
+- `controller/`     one FXML controller per screen
+- `vision/`         OpenCV face analysis and matching
+- `ml/`             Weka models (EventRecommender, NoShowPredictor, InterestClusterer, FootfallEstimator)
+- `report/`         JFreeChart charts (PDFs are produced by the services that own them, with iText)
+- `util/`           DBConnection, PasswordUtil, SceneManager, Session, FxAsync, Navigation, AppConfig, ChartImages
+Resources: `src/main/resources/{fxml/*.fxml, css/app.css, db.properties.example, email.properties.example}`
+Database scripts: `database/schema.sql` (creates `festaura_db`, 32 tables incl. `fests`), `seed_demo.sql`, `seed_feedback.sql`
+Docs: `docs/MANUAL_TEST_CHECKLIST.md` (screen/webcam/mailbox checks), `docs/DEMO_SCRIPT.md` (viva walkthrough)
+Packaged run: `mvn package` fills `target/lib`; start with `run-jar.bat` / `run-jar.sh` (JavaFX on the module path).
+Screens with timers must stop them using `SceneManager.isShowing(node)` (old scenes keep their nodes, so `getScene()==null` never happens).
 
 ## Commands
 - Build: `mvn -q clean package -DskipTests`

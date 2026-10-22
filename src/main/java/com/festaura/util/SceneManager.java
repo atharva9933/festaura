@@ -24,6 +24,14 @@ public class SceneManager {
         return stage;
     }
 
+    /**
+     * True while the node's screen is the one on display. Old scenes keep their nodes after a switch, so
+     * {@code node.getScene() == null} is never a reliable "left this screen" signal; screens with timers use this.
+     */
+    public static boolean isShowing(javafx.scene.Node node) {
+        return stage != null && node != null && node.getScene() != null && node.getScene() == stage.getScene();
+    }
+
     public static void switchScene(String fxmlPath, String title) {
         load(fxmlPath, title);
     }

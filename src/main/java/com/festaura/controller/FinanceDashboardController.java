@@ -14,7 +14,6 @@ import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 
-import java.math.BigDecimal;
 import java.util.List;
 import java.util.concurrent.Callable;
 

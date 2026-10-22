@@ -1,9 +1,9 @@
-# FestAura manual test checklist (Phases 1 to 4)
+# FestAura manual test checklist (Phases 1 to 9)
 
 Everything here needs a screen, a webcam or a real mailbox, so it cannot be run by `mvn test`.
 Tick each box when the **Expected** result happens. Write what you actually saw next to any item that fails.
 
-Automated coverage already in place: 119 JUnit tests (services, matching maths, PDF, OpenCV models on face-free images,
+Automated coverage already in place: about 185 JUnit tests (services, matching maths, PDF, OpenCV models on face-free images,
 FXML id/handler wiring) and live-database tests for the schema and the whole fest flow (`mvn -q test`).
 
 ## 0. Setup
@@ -186,7 +186,79 @@ Set up once:
 - [ ] `SELECT recipient_email, subject, trigger_type, status, error_message FROM email_logs ORDER BY email_log_id DESC LIMIT 10;`
   **Expected:** SENT rows for the good sends, FAILED rows with an `error_message` for the bad one. With no `email.properties`, every attempt is FAILED with "SMTP not configured (see email.properties.example)".
 
-## 12. Cleanup after manual testing
+## 12. Demo data (Phase 5)
+
+Optional but strongly recommended: it makes sections 13 to 17 show real numbers.
+
+- [ ] Run `database/seed_demo.sql`, then `database/seed_feedback.sql` (MySQL Workbench, or `mysql -u <user> -p festaura_db < file`).
+  **Expected:** the summary at the end lists 15 colleges, 200 participants, about 2,000 registrations. Every demo account uses password `Admin@123`.
+- [ ] Demo logins: `participant001@demo.festaura.com`, `eventmanager1@demo.festaura.com`, `judge1@demo.festaura.com`,
+  `volunteer1@demo.festaura.com`, `sponsor1@demo.festaura.com`, `coordinator01@demo.festaura.com`, plus `admin@festaura.com`.
+
+## 13. Mind: recommendations, forecast, clusters, sponsor ROI (Phase 6)
+
+- [ ] Log in as `participant001@demo.festaura.com`. **Expected:** a **Recommended for You** table with up to 5 open events, each with a Match %.
+  Events you are already registered for are **not** listed. Select one and click **View event**: the event detail opens.
+- [ ] Log in as `participant002@...` (a different taste). **Expected:** a different list (the categories differ).
+- [ ] Log in as `eventmanager1@...`, click **Mind Insights**, then **Retrain models**.
+  **Expected:** "Trained: N registrations forecast, cross-validated accuracy ~70-80%"; the cluster table lists four groups
+  (Tech Enthusiasts, Cultural Stars, Sports Focused, Literary Minds) of roughly 50 each.
+- [ ] Pick an event in the forecast box. **Expected:** "Expected attendance: X out of Y registered", and a table with the least likely attendees first.
+- [ ] Log in as `sponsor1@...`. **Expected:** a **Sponsor ROI estimate** card: "Your brand will be seen by ~N attendees from C colleges",
+  a footfall range with 90% confidence, and the social reach line that states its assumption.
+
+## 14. Pulse: analytics, leaderboard, heatmap (Phase 7)
+
+- [ ] As the admin, click **Pulse Analytics**. **Expected:** four count cards, a registrations-over-time line chart, a top-colleges bar chart,
+  a venue x time heatmap (darker = more registrations, grey = nothing scheduled) and the fullest events with progress bars.
+- [ ] Leave the screen open for 30 seconds. **Expected:** "Updated hh:mm:ss" changes (it refreshes every 15 s).
+- [ ] Click **Public Leaderboard**, then **Back**, then log out. On the login screen click **View the college leaderboard**.
+  **Expected:** the leaderboard opens without logging in; ranks, points, attended counts; tied colleges share a rank.
+- [ ] Navigate away from Pulse (Back) and watch the terminal for a minute. **Expected:** no more queries or errors after leaving the screen.
+
+## 15. Results and certificates (Phase 8)
+
+Needs an **Ongoing** event with registrants (the demo data has several; otherwise advance one through the status flow).
+
+- [ ] Log in as `judge1@...`, click **Enter Results**, choose an Ongoing event. **Expected:** its registrants are listed, "Scoring is open".
+- [ ] Select a participant, type `abc` and click **Save score**. **Expected:** "Score must be a number between 0 and 100."
+  Type `101`: refused. Type `85,5`: saved, and "My score" shows 85.50.
+- [ ] Score at least three participants with different scores, plus change one score. **Expected:** the average column follows; one row per participant.
+- [ ] Click **Declare results**. **Expected:** a green line naming First, Second and Third, "3 certificate(s) issued", and the email count
+  (0 unless SMTP is configured). The event is now read-only ("Results already declared"). Clicking Declare again is not possible.
+- [ ] Open `%USERPROFILE%\.festaura\certificates\` and open one PDF. **Expected:** name, college, position, event, a QR and a **Certificate ID** like `FA-CERT-2026-XXXXXXXX`.
+- [ ] On the login screen click **Verify a certificate**, type the ID (any letter case). **Expected:** "Valid certificate: <name> - First place in <event>".
+  A made-up ID gives "No certificate with that ID was issued by FestAura."
+- [ ] In **Event Catalog** click **Schedule PDF**. **Expected:** a PDF grouped by day opens. On a participant dashboard **My Schedule (PDF)** lists only their events.
+
+## 16. Team formation, schedule builder, volunteers (Phase 9)
+
+- [ ] Participant registers for a DUO or TEAM event, then **Find a Team**. **Expected:** the event is in the drop-down, "Team size a to b".
+  Create a team with an empty name: "Give your team a name." Create `Bolts`: it appears with 1 member.
+- [ ] Log in as a second participant registered for the same event. **Expected:** `Bolts` is listed and the first participant is not in "still looking".
+  Click **Request to join**. A second click says "You already asked to join this team."
+- [ ] Back as the captain: **Requests to join my teams** shows the request (and an email is sent if SMTP is set up). **Accept**.
+  **Expected:** the team shows 2 members. Accepting when the team is full says "The team is already full."
+- [ ] Event manager: **Schedule Builder**. Select an event, move it onto a venue/date/time already used by another event.
+  **Expected:** refused with "Clash at <venue>: <event> runs hh:mm-hh:mm that day." Move it to a free slot: "Schedule updated", and registered participants are emailed.
+  The conflict list shows "No conflicts found." or lists real clashes/capacity warnings.
+- [ ] **Volunteers** (event manager or admin): assign `Volunteer 1` to an event with a 3-hour shift. Assigning an overlapping shift to the same person is refused.
+- [ ] Log in as `volunteer1@...`, click **My Duties**. **Expected:** the shift is listed. **Check in** before 30 minutes ahead is refused;
+  within the window it works once. **Check out** works after check-in only.
+
+## 17. Feedback, revenue, settings (Phase 9)
+
+- [ ] Participant with a registration in an Ongoing/Declared event: **Give Feedback**, choose the event, 4 stars, a comment, **Submit**.
+  **Expected:** "Thanks! ..." and the event disappears from the list (one review per event).
+- [ ] Event manager or admin: **Feedback**. **Expected:** average per event, most praised / needs attention (events need 3+ ratings), frequent words.
+  **Summary report (PDF)** opens a multi-section PDF.
+- [ ] Admin: **Revenue**. **Expected:** income, expenses and net cards, a line such as "Fest needs Rs X more to cover costs" (or the surplus),
+  tables by category, fees by event, sponsors. Add an expense of `-5`: refused. Add `Venue` / `2,500`: totals update.
+  Add a sponsorship for a new company: it appears under Sponsor contributions and Sponsorship income rises by the same amount.
+- [ ] Any role: **Settings**. Wrong current password: "Your current password is not correct." A valid change succeeds and the new password works at next login.
+  The email line shows the SMTP host only, never a username or password. **Send a test email** reports success or the setup hint.
+
+## 18. Cleanup after manual testing
 
 Only if you want the database back to the seeded state. Do **not** run this on data you want to keep.
 
@@ -199,8 +271,8 @@ DELETE FROM colleges WHERE college_name = 'College A';
 
 (Your own real-email participant and its rows stay until you delete that user by hand.)
 
-## Not built yet (do not test)
+## Not built (do not test)
 
-Fest Creation Wizard (3), Team Formation (10), My Schedule (11), Result Entry (15), Live Leaderboard (16), Pulse analytics (17 to 19),
-Feedback (20, 21), Certificates (22), Volunteer duty (23), Revenue and Sponsorship (24), Settings (25), the "Recommended for You" panel, and
-automatic emails for results, certificates, schedule and payments.
+Fest Creation Wizard (screen 3), drag-and-drop in the Schedule Builder (events are moved with the venue/date/time form instead),
+the scrolling "live check-in" ticker and pie chart on the Pulse dashboard, an in-app payment flow with "payment received" emails
+(payments exist only as seeded data), participation certificates for non-winners, and the optional Phase 11 web version.

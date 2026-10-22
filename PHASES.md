@@ -11,5 +11,5 @@ Tick each box when the phase builds, tests pass, and it is committed.
 - [x] **Phase 7** Pulse: live analytics dashboard, registration trend, college leaderboard (public screen), venue x time heatmap
 - [x] **Phase 8** Results + certificates: result entry for judges, iText certificates with verifiable ID, email on result, schedule PDF
 - [x] **Phase 9** Remaining modules: team formation, schedule builder with conflict detection, volunteer duties, feedback + feedback analytics, revenue and sponsorship dashboard, settings
-- [ ] **Phase 10** Hardening: unit tests, bug sweep, README update, `mvn package` runnable build, demo script for viva
+- [x] **Phase 10** Hardening: unit tests, bug sweep, README update, `mvn package` runnable build, demo script for viva
 - [ ] **Phase 11 (optional)** Web version: only if still wanted, wrap the service layer in a REST API for a browser frontend on GitHub Pages

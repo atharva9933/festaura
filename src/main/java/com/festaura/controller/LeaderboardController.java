@@ -44,7 +44,7 @@ public class LeaderboardController {
         table.setPlaceholder(new Label("No scores yet."));
         refresh();
         timeline = new Timeline(new KeyFrame(Duration.seconds(REFRESH_SECONDS), e -> {
-            if (table.getScene() == null) timeline.stop(); else refresh();
+            if (!SceneManager.isShowing(table)) timeline.stop(); else refresh();
         }));
         timeline.setCycleCount(Timeline.INDEFINITE);
         timeline.play();

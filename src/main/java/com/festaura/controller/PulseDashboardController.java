@@ -52,7 +52,7 @@ public class PulseDashboardController {
     private void initialize() {
         refresh();
         timeline = new Timeline(new KeyFrame(Duration.seconds(REFRESH_SECONDS), e -> {
-            if (trendView.getScene() == null) {
+            if (!SceneManager.isShowing(trendView)) {
                 timeline.stop();
             } else {
                 refresh();
