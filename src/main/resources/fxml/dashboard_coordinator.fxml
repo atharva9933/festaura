@@ -21,6 +21,7 @@
             <Label fx:id="collegeLabel" styleClass="muted"/>
         </VBox>
         <Region HBox.hgrow="ALWAYS"/>
+        <Button styleClass="secondary-button" text="Settings" onAction="#handleSettings"/>
         <Button styleClass="secondary-button" text="Log out" onAction="#handleLogout"/>
     </HBox>
 

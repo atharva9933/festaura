@@ -1,9 +1,12 @@
 package com.festaura.service;
 
 import com.festaura.dao.FestDAO;
+import com.festaura.dao.RegistrationDAO;
 import com.festaura.model.Event;
 import com.festaura.model.EventStatus;
 import com.festaura.model.Fest;
+import com.festaura.model.Registration;
+import com.festaura.model.User;
 import com.itextpdf.kernel.colors.DeviceRgb;
 import com.itextpdf.kernel.pdf.PdfDocument;
 import com.itextpdf.kernel.pdf.PdfWriter;
@@ -23,7 +26,9 @@ import java.time.format.DateTimeFormatter;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.TreeMap;
+import java.util.stream.Collectors;
 
 /** The published schedule as a printable PDF, grouped by day. */
 public class SchedulePdfService {
@@ -34,30 +39,50 @@ public class SchedulePdfService {
     private final EventService eventService;
     private final FestDAO festDAO;
     private final Path outputDir;
+    private final RegistrationDAO registrationDAO;
 
     public SchedulePdfService() {
         this(new EventService(), new FestDAO(), Paths.get(System.getProperty("user.home"), ".festaura", "schedules"));
     }
 
     public SchedulePdfService(EventService eventService, FestDAO festDAO, Path outputDir) {
+        this(eventService, festDAO, outputDir, new RegistrationDAO());
+    }
+
+    public SchedulePdfService(EventService eventService, FestDAO festDAO, Path outputDir, RegistrationDAO registrationDAO) {
         this.eventService = eventService;
         this.festDAO = festDAO;
         this.outputDir = outputDir;
+        this.registrationDAO = registrationDAO;
+    }
+
+    /** Personal schedule: only the events this participant is registered for. */
+    public Path generateFor(User participant) {
+        Set<Integer> mine = registrationDAO.findByUser(participant.getUserId()).stream()
+                .filter(Registration::isActive).map(Registration::getEventId).collect(Collectors.toSet());
+        List<Fest> fests = festDAO.findAll();
+        String festName = fests.isEmpty() ? "FestAura" : fests.get(0).getFestName();
+        byte[] pdf = render(festName + " - " + participant.getFullName(),
+                eventService.catalog().stream().filter(e -> mine.contains(e.getEventId())).toList());
+        return write("schedule-" + participant.getUserId() + ".pdf", pdf);
+    }
+
+    private Path write(String filename, byte[] pdf) {
+        try {
+            Files.createDirectories(outputDir);
+            Path file = outputDir.resolve(filename);
+            Files.write(file, pdf);
+            return file;
+        } catch (IOException e) {
+            throw new IllegalStateException("Could not save the schedule: " + e.getMessage(), e);
+        }
     }
 
     /** Writes schedule.pdf for the events visible to participants and returns the file. */
     public Path generate() {
         List<Fest> fests = festDAO.findAll();
         String festName = fests.isEmpty() ? "FestAura" : fests.get(0).getFestName();
-        byte[] pdf = render(festName, eventService.catalog());
-        try {
-            Files.createDirectories(outputDir);
-            Path file = outputDir.resolve("schedule.pdf");
-            Files.write(file, pdf);
-            return file;
-        } catch (IOException e) {
-            throw new IllegalStateException("Could not save the schedule: " + e.getMessage(), e);
-        }
+        return write("schedule.pdf", render(festName, eventService.catalog()));
     }
 
     /** Only scheduled, non-draft events are listed; unscheduled ones are mentioned in a footnote count. */

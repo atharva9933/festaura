@@ -141,6 +141,17 @@ public class UserDAO {
         return 0;
     }
 
+    public void updatePassword(int userId, String newHash) {
+        try (Connection conn = DBConnection.getConnection();
+             PreparedStatement ps = conn.prepareStatement("UPDATE users SET password_hash = ? WHERE user_id = ?")) {
+            ps.setString(1, newHash);
+            ps.setInt(2, userId);
+            ps.executeUpdate();
+        } catch (SQLException e) {
+            throw new RuntimeException("Failed to change password: " + e.getMessage(), e);
+        }
+    }
+
     public void delete(int userId) {
         try (Connection conn = DBConnection.getConnection();
              PreparedStatement ps = conn.prepareStatement("DELETE FROM users WHERE user_id = ?")) {

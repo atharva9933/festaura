@@ -74,6 +74,21 @@ public class SuperAdminDashboardController {
     }
 
     @FXML
+    private void handleFinance() {
+        SceneManager.switchScene("/fxml/finance_dashboard.fxml", "FestAura — Revenue");
+    }
+
+    @FXML
+    private void handleFeedbackReport() {
+        SceneManager.switchScene("/fxml/feedback_analytics.fxml", "FestAura — Feedback Analytics");
+    }
+
+    @FXML
+    private void handleSettings() {
+        Navigation.openSettings();
+    }
+
+    @FXML
     private void handleResults() {
         SceneManager.switchScene("/fxml/result_entry.fxml", "FestAura — Results");
     }

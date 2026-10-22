@@ -4,6 +4,7 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.TableColumn?>
 <?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.FlowPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
@@ -40,14 +41,17 @@
         </VBox>
     </HBox>
 
-    <HBox alignment="CENTER_LEFT" spacing="12">
-        <Label styleClass="section-title" text="Colleges"/>
+    <Label styleClass="section-title" text="Colleges"/>
+    <FlowPane hgap="10" vgap="8">
         <Button styleClass="primary-button" text="+ Register College" onAction="#handleAddCollege"/>
         <Button styleClass="primary-button" text="+ Create Account" onAction="#handleCreateUser"/>
         <Button styleClass="primary-button" text="Manage Events" onAction="#handleManageEvents"/>
         <Button styleClass="primary-button" text="Pulse Analytics" onAction="#handlePulse"/>
         <Button styleClass="primary-button" text="Results" onAction="#handleResults"/>
-    </HBox>
+        <Button styleClass="primary-button" text="Revenue" onAction="#handleFinance"/>
+        <Button styleClass="primary-button" text="Feedback" onAction="#handleFeedbackReport"/>
+        <Button styleClass="secondary-button" text="Settings" onAction="#handleSettings"/>
+    </FlowPane>
 
     <Label fx:id="errorLabel" styleClass="error-label"/>
 

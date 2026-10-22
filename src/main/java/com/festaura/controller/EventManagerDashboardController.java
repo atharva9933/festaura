@@ -123,6 +123,26 @@ public class EventManagerDashboardController {
     }
 
     @FXML
+    private void handleSchedule() {
+        SceneManager.switchScene("/fxml/schedule_builder.fxml", "FestAura — Schedule Builder");
+    }
+
+    @FXML
+    private void handleVolunteers() {
+        SceneManager.switchScene("/fxml/volunteer_duties.fxml", "FestAura — Volunteer Duties");
+    }
+
+    @FXML
+    private void handleFeedbackReport() {
+        SceneManager.switchScene("/fxml/feedback_analytics.fxml", "FestAura — Feedback Analytics");
+    }
+
+    @FXML
+    private void handleSettings() {
+        Navigation.openSettings();
+    }
+
+    @FXML
     private void handlePulse() {
         SceneManager.switchScene("/fxml/pulse_dashboard.fxml", "FestAura — Pulse Analytics");
     }

@@ -3,6 +3,7 @@ package com.festaura.controller;
 import com.festaura.model.Registration;
 import com.festaura.service.MindService;
 import com.festaura.service.RegistrationService;
+import com.festaura.service.SchedulePdfService;
 import com.festaura.util.FxAsync;
 import com.festaura.util.Navigation;
 import com.festaura.util.SceneManager;
@@ -73,6 +74,34 @@ public class ParticipantDashboardController {
         EventDetailController detail = SceneManager.switchSceneWithController(
                 "/fxml/event_detail.fxml", "FestAura — " + rec.eventName());
         detail.setEvent(rec.eventId());
+    }
+
+    @FXML
+    private void handleSchedulePdf() {
+        messageLabel.setText("Building your schedule...");
+        FxAsync.run(() -> new SchedulePdfService().generateFor(Session.getCurrentUser()), file -> {
+            messageLabel.setText("Schedule saved to " + file);
+            try {
+                if (java.awt.Desktop.isDesktopSupported()) java.awt.Desktop.getDesktop().open(file.toFile());
+            } catch (Exception | Error e) {
+                // saved; opening the viewer is a courtesy
+            }
+        }, ex -> messageLabel.setText("Could not build the schedule: " + FxAsync.message(ex)));
+    }
+
+    @FXML
+    private void handleSettings() {
+        Navigation.openSettings();
+    }
+
+    @FXML
+    private void handleTeams() {
+        SceneManager.switchScene("/fxml/team_formation.fxml", "FestAura — Find a Team");
+    }
+
+    @FXML
+    private void handleFeedback() {
+        SceneManager.switchScene("/fxml/feedback_form.fxml", "FestAura — Feedback");
     }
 
     @FXML

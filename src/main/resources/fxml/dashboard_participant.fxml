@@ -4,11 +4,12 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.TableColumn?>
 <?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.FlowPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox spacing="18" styleClass="page-root" prefWidth="900" prefHeight="720"
+<VBox spacing="18" styleClass="page-root" prefWidth="1000" prefHeight="720"
       xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml"
       fx:controller="com.festaura.controller.ParticipantDashboardController">
     <padding>
@@ -21,14 +22,20 @@
         <Button styleClass="secondary-button" text="Log out" onAction="#handleLogout"/>
     </HBox>
 
-    <HBox spacing="30" alignment="CENTER_LEFT">
+    <HBox spacing="20" alignment="CENTER_LEFT">
         <VBox alignment="CENTER" styleClass="stat-card">
             <Label styleClass="stat-number" fx:id="countLabel" text="0"/>
             <Label styleClass="stat-caption" text="Events Registered"/>
         </VBox>
-        <Button styleClass="primary-button" text="Browse Events" onAction="#handleBrowse"/>
-        <Button styleClass="primary-button" text="My QR Pass" onAction="#handleQrPass"/>
-        <Button styleClass="primary-button" text="My Photo &amp; ID Card" onAction="#handlePhoto"/>
+        <FlowPane hgap="10" vgap="8" HBox.hgrow="ALWAYS">
+            <Button styleClass="primary-button" text="Browse Events" onAction="#handleBrowse"/>
+            <Button styleClass="primary-button" text="Find a Team" onAction="#handleTeams"/>
+            <Button styleClass="primary-button" text="Give Feedback" onAction="#handleFeedback"/>
+            <Button styleClass="primary-button" text="My Schedule (PDF)" onAction="#handleSchedulePdf"/>
+            <Button styleClass="primary-button" text="My QR Pass" onAction="#handleQrPass"/>
+            <Button styleClass="primary-button" text="My Photo &amp; ID Card" onAction="#handlePhoto"/>
+            <Button styleClass="secondary-button" text="Settings" onAction="#handleSettings"/>
+        </FlowPane>
     </HBox>
 
     <Label styleClass="section-title" text="Recommended for You"/>

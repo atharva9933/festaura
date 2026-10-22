@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="12" styleClass="page-root" prefWidth="1000" prefHeight="640"
+      xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.festaura.controller.VolunteerDutiesController">
+    <padding>
+        <Insets top="26" right="36" bottom="26" left="36"/>
+    </padding>
+
+    <HBox styleClass="top-bar" spacing="12" alignment="CENTER_LEFT">
+        <Label fx:id="titleLabel" styleClass="page-title" text="Volunteer Duties"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button styleClass="secondary-button" text="Back" onAction="#handleBack"/>
+    </HBox>
+
+    <Label fx:id="messageLabel" styleClass="error-label" wrapText="true"/>
+
+    <TableView fx:id="table" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="volunteerColumn" text="Volunteer" prefWidth="170"/>
+            <TableColumn fx:id="eventColumn" text="Event" prefWidth="200"/>
+            <TableColumn fx:id="venueColumn" text="Venue" prefWidth="150"/>
+            <TableColumn fx:id="shiftColumn" text="Shift" prefWidth="220"/>
+            <TableColumn fx:id="checkColumn" text="Check in / out" prefWidth="150"/>
+            <TableColumn fx:id="stateColumn" text="Status" prefWidth="90"/>
+        </columns>
+    </TableView>
+
+    <HBox fx:id="volunteerBar" spacing="10">
+        <Button fx:id="checkInButton" styleClass="primary-button" text="Check in" onAction="#handleCheckIn"/>
+        <Button fx:id="checkOutButton" styleClass="primary-button" text="Check out" onAction="#handleCheckOut"/>
+    </HBox>
+
+    <VBox fx:id="organiserBar" spacing="8">
+        <Label styleClass="section-title" text="Assign a duty"/>
+        <HBox spacing="8" alignment="CENTER_LEFT">
+            <ComboBox fx:id="volunteerCombo" promptText="Volunteer" prefWidth="180"/>
+            <ComboBox fx:id="eventCombo" promptText="Event" prefWidth="220"/>
+            <DatePicker fx:id="datePicker" promptText="Date" prefWidth="130"/>
+            <TextField fx:id="startField" promptText="Start HH:mm" prefWidth="100"/>
+            <TextField fx:id="endField" promptText="End HH:mm" prefWidth="100"/>
+            <Button styleClass="primary-button" text="Assign" onAction="#handleAssign"/>
+            <Button fx:id="removeButton" styleClass="secondary-button" text="Remove selected" onAction="#handleRemove"/>
+        </HBox>
+    </VBox>
+</VBox>

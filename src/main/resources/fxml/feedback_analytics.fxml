@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="12" styleClass="page-root" prefWidth="900" prefHeight="680"
+      xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.festaura.controller.FeedbackAnalyticsController">
+    <padding>
+        <Insets top="30" right="40" bottom="30" left="40"/>
+    </padding>
+
+    <HBox styleClass="top-bar" spacing="12" alignment="CENTER_LEFT">
+        <Label styleClass="page-title" text="Feedback Analytics"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button styleClass="primary-button" text="Summary report (PDF)" onAction="#handleReport"/>
+        <Button styleClass="secondary-button" text="Back" onAction="#handleBack"/>
+    </HBox>
+
+    <Label fx:id="summaryLabel" styleClass="muted" wrapText="true"/>
+    <Label fx:id="messageLabel" styleClass="error-label" wrapText="true"/>
+
+    <HBox spacing="20">
+        <VBox spacing="4" HBox.hgrow="ALWAYS">
+            <Label styleClass="section-title" text="Most praised"/>
+            <Label fx:id="praisedLabel" wrapText="true"/>
+        </VBox>
+        <VBox spacing="4" HBox.hgrow="ALWAYS">
+            <Label styleClass="section-title" text="Needs attention"/>
+            <Label fx:id="criticisedLabel" wrapText="true"/>
+        </VBox>
+    </HBox>
+
+    <Label styleClass="section-title" text="Frequent words in comments"/>
+    <Label fx:id="keywordLabel" wrapText="true"/>
+
+    <Label styleClass="section-title" text="Average rating per event"/>
+    <TableView fx:id="table" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="eventColumn" text="Event" prefWidth="420"/>
+            <TableColumn fx:id="responsesColumn" text="Responses" prefWidth="130"/>
+            <TableColumn fx:id="averageColumn" text="Average (of 5)" prefWidth="150"/>
+        </columns>
+    </TableView>
+</VBox>

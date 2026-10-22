@@ -22,6 +22,8 @@
         </VBox>
         <Region HBox.hgrow="ALWAYS"/>
         <Button fx:id="resultsButton" styleClass="primary-button" text="Enter Results" onAction="#handleResults"/>
+        <Button fx:id="dutiesButton" styleClass="primary-button" text="My Duties" onAction="#handleDuties"/>
+        <Button styleClass="secondary-button" text="Settings" onAction="#handleSettings"/>
         <Button fx:id="gateButton" styleClass="primary-button" text="Open Entry Gate" onAction="#handleGate"/>
         <Button fx:id="faceGateButton" styleClass="primary-button" text="Open Face Gate" onAction="#handleFaceGate"/>
         <Button styleClass="secondary-button" text="Log out" onAction="#handleLogout"/>

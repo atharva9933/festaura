@@ -4,6 +4,7 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.TableColumn?>
 <?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.FlowPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
@@ -21,13 +22,17 @@
         <Button styleClass="secondary-button" text="Back / Log out" onAction="#handleBack"/>
     </HBox>
 
-    <HBox spacing="12" alignment="CENTER_LEFT">
+    <FlowPane hgap="10" vgap="8">
         <Button styleClass="primary-button" text="+ New Event" onAction="#handleNew"/>
         <Button fx:id="editButton" styleClass="secondary-button" text="Edit" onAction="#handleEdit"/>
         <Button fx:id="advanceButton" styleClass="primary-button" text="Advance status" onAction="#handleAdvance"/>
+        <Button styleClass="secondary-button" text="Schedule Builder" onAction="#handleSchedule"/>
+        <Button styleClass="secondary-button" text="Volunteers" onAction="#handleVolunteers"/>
         <Button styleClass="secondary-button" text="Mind Insights" onAction="#handleInsights"/>
         <Button styleClass="secondary-button" text="Pulse Analytics" onAction="#handlePulse"/>
-    </HBox>
+        <Button styleClass="secondary-button" text="Feedback" onAction="#handleFeedbackReport"/>
+        <Button styleClass="secondary-button" text="Settings" onAction="#handleSettings"/>
+    </FlowPane>
 
     <Label fx:id="messageLabel" styleClass="error-label"/>
 

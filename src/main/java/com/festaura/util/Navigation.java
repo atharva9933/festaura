@@ -32,6 +32,10 @@ public final class Navigation {
         }
     }
 
+    public static void openSettings() {
+        SceneManager.switchScene("/fxml/settings.fxml", "FestAura — Settings");
+    }
+
     public static void logout() {
         Session.clear();
         SceneManager.switchScene("/fxml/login.fxml", "FestAura — Login");

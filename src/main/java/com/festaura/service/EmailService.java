@@ -33,6 +33,8 @@ public class EmailService {
     public static final String TRIGGER_ENTRY_PASS = "ENTRY_PASS";
     public static final String TRIGGER_ID_CARD = "ID_CARD";
     public static final String TRIGGER_RESULT = "RESULT_DECLARED";
+    public static final String TRIGGER_TEAM_REQUEST = "TEAM_REQUEST";
+    public static final String TRIGGER_SCHEDULE = "SCHEDULE_CHANGED";
 
     public record Attachment(String filename, String mimeType, byte[] data) {
     }
@@ -193,6 +195,29 @@ public class EmailService {
                 + "Team FestAura";
         return send(new MailMessage(participant.getEmail(), "Your FestAura ID card", body,
                 List.of(new Attachment("festaura-id-card.pdf", "application/pdf", pdf))), TRIGGER_ID_CARD);
+    }
+
+    /** Tells every active registrant that the event moved; returns how many were delivered. */
+    public int notifyScheduleChange(Event event) {
+        int delivered = 0;
+        for (Registration r : registrationDAO.findActiveByEvent(event.getEventId())) {
+            String body = "Hi " + r.getParticipantName() + ",\n\n"
+                    + "The schedule of " + event.getName() + " has changed.\n"
+                    + "New time: " + when(event) + "\n"
+                    + "Venue: " + (event.getVenueName() == null ? "to be announced" : event.getVenueName()) + "\n\nTeam FestAura";
+            if (send(new MailMessage(r.getParticipantEmail(), "Schedule change: " + event.getName(), body), TRIGGER_SCHEDULE)) {
+                delivered++;
+            }
+        }
+        return delivered;
+    }
+
+    /** Tells a team captain that someone asked to join. */
+    public boolean sendTeamRequest(User captain, String requesterName, String teamName, String eventName) {
+        String body = "Hi " + captain.getFullName() + ",\n\n"
+                + requesterName + " would like to join your team \"" + teamName + "\" for " + eventName + ".\n"
+                + "Open \"Find a Team\" on your FestAura dashboard to accept or decline.\n\nTeam FestAura";
+        return send(new MailMessage(captain.getEmail(), "Team request for " + eventName, body), TRIGGER_TEAM_REQUEST);
     }
 
     /** Tells a winner their position and attaches the certificate. */

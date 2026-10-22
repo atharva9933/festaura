@@ -76,6 +76,11 @@ public class CoordinatorDashboardController {
     }
 
     @FXML
+    private void handleSettings() {
+        Navigation.openSettings();
+    }
+
+    @FXML
     private void handleLogout() {
         Navigation.logout();
     }
