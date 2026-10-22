@@ -22,5 +22,7 @@
     <Button fx:id="loginButton" styleClass="primary-button" text="Log In" onAction="#handleLogin" maxWidth="280"/>
     <Button styleClass="link-button" text="New participant? Register here" onAction="#handleSignUp"/>
 
+    <Button styleClass="link-button" text="View the college leaderboard" onAction="#handleLeaderboard"/>
+
     <Label fx:id="errorLabel" styleClass="error-label-light"/>
 </VBox>

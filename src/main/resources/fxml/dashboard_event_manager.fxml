@@ -26,6 +26,7 @@
         <Button fx:id="editButton" styleClass="secondary-button" text="Edit" onAction="#handleEdit"/>
         <Button fx:id="advanceButton" styleClass="primary-button" text="Advance status" onAction="#handleAdvance"/>
         <Button styleClass="secondary-button" text="Mind Insights" onAction="#handleInsights"/>
+        <Button styleClass="secondary-button" text="Pulse Analytics" onAction="#handlePulse"/>
     </HBox>
 
     <Label fx:id="messageLabel" styleClass="error-label"/>

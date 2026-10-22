@@ -43,6 +43,11 @@ public class LoginController {
     }
 
     @FXML
+    private void handleLeaderboard() {
+        SceneManager.switchScene("/fxml/leaderboard.fxml", "FestAura — Leaderboard");
+    }
+
+    @FXML
     private void handleSignUp() {
         SceneManager.switchScene("/fxml/register_participant.fxml", "FestAura — Participant Registration");
     }

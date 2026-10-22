@@ -123,6 +123,11 @@ public class EventManagerDashboardController {
     }
 
     @FXML
+    private void handlePulse() {
+        SceneManager.switchScene("/fxml/pulse_dashboard.fxml", "FestAura — Pulse Analytics");
+    }
+
+    @FXML
     private void handleInsights() {
         SceneManager.switchScene("/fxml/mind_insights.fxml", "FestAura — Mind Insights");
     }

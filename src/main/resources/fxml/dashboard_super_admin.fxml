@@ -45,6 +45,7 @@
         <Button styleClass="primary-button" text="+ Register College" onAction="#handleAddCollege"/>
         <Button styleClass="primary-button" text="+ Create Account" onAction="#handleCreateUser"/>
         <Button styleClass="primary-button" text="Manage Events" onAction="#handleManageEvents"/>
+        <Button styleClass="primary-button" text="Pulse Analytics" onAction="#handlePulse"/>
     </HBox>
 
     <Label fx:id="errorLabel" styleClass="error-label"/>
