@@ -18,8 +18,8 @@ import java.util.List;
 /** JFreeChart charts for the Pulse dashboard, rendered to images (no Swing needed on the JavaFX side). */
 public final class PulseCharts {
 
-    private static final Color PURPLE = new Color(0x4C, 0x1D, 0x95);
-    private static final Color CORAL = new Color(0xFB, 0x71, 0x85);
+    private static final Color PURPLE = new Color(0x4A, 0x32, 0x67);
+    private static final Color CORAL = new Color(0xDE, 0x63, 0x8A);
     private static final DateTimeFormatter DAY = DateTimeFormatter.ofPattern("d MMM");
 
     static {
@@ -65,10 +65,10 @@ public final class PulseCharts {
     }
 
     private static void style(JFreeChart chart) {
-        chart.setBackgroundPaint(Color.WHITE);
+        chart.setBackgroundPaint(new Color(0xF3, 0xD9, 0xE5));
         CategoryPlot plot = chart.getCategoryPlot();
-        plot.setBackgroundPaint(new Color(0xFA, 0xFA, 0xFC));
-        plot.setRangeGridlinePaint(new Color(0xE4, 0xE1, 0xF0));
+        plot.setBackgroundPaint(new Color(0xFF, 0xF9, 0xFB));
+        plot.setRangeGridlinePaint(new Color(0xC6, 0xBA, 0xDE));
         plot.setOutlineVisible(false);
     }
 }

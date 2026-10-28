@@ -97,7 +97,7 @@ public class PulseDashboardController {
         heatmapGrid.getChildren().clear();
         for (int c = 0; c < map.slots().size(); c++) {
             Label head = new Label(map.slots().get(c));
-            head.setStyle("-fx-font-size: 10px; -fx-text-fill: #6B6480;");
+            head.setStyle("-fx-font-size: 10px; -fx-text-fill: #6B5489;");
             heatmapGrid.add(head, c + 1, 0);
         }
         for (int r = 0; r < map.venues().size(); r++) {
@@ -108,8 +108,8 @@ public class PulseDashboardController {
                 cell.setAlignment(Pos.CENTER);
                 cell.setMinSize(64, 28);
                 double t = map.max() == 0 || v < 0 ? 0 : (double) v / map.max();
-                Color bg = v < 0 ? Color.web("#F1F0F7") : Color.web("#EDE9FE").interpolate(Color.web("#4C1D95"), t);
-                String text = t > 0.55 ? "white" : "#211C3D";
+                Color bg = v < 0 ? Color.web("#E9E2F2") : Color.web("#F3D9E5").interpolate(Color.web("#4A3267"), t);
+                String text = t > 0.5 ? "white" : "#4A3267";
                 cell.setStyle("-fx-background-color: " + hex(bg) + "; -fx-text-fill: " + text
                         + "; -fx-background-radius: 4; -fx-font-size: 11px;");
                 heatmapGrid.add(cell, c + 1, r + 1);

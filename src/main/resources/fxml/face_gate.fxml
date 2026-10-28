@@ -31,7 +31,7 @@
     </HBox>
 
     <HBox spacing="20">
-        <ImageView fx:id="cameraView" fitWidth="480" fitHeight="360" preserveRatio="true" style="-fx-background-color: #111;"/>
+        <ImageView fx:id="cameraView" fitWidth="480" fitHeight="360" preserveRatio="true" style="-fx-background-color: #36234E;"/>
         <VBox spacing="10" HBox.hgrow="ALWAYS">
             <Label fx:id="resultLabel" styleClass="gate-denied" wrapText="true" maxWidth="Infinity" text="Pick an event and start the camera."/>
             <Label styleClass="section-title" text="Recent entries"/>
